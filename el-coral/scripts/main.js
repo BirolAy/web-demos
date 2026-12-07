@@ -145,6 +145,24 @@ function fillReviews() {
   const behavior = reduceMotion ? "auto" : "smooth";
   $("[data-car-prev]").addEventListener("click", () => track.scrollBy({ left: -step(), behavior }));
   $("[data-car-next]").addEventListener("click", () => track.scrollBy({ left: step(), behavior }));
+
+  // Moves on by itself every few seconds (back to the start at the end); pauses while you hover, touch or tab into it.
+  if (reduceMotion) return;
+  let paused = false;
+  setInterval(() => {
+    if (paused || document.hidden) return;
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + step(), behavior: "smooth" });
+  }, 3800);
+  const box = track.closest("section");
+  const pause = () => (paused = true);
+  const resume = () => (paused = false);
+  box.addEventListener("pointerenter", pause);
+  box.addEventListener("pointerleave", resume);
+  box.addEventListener("focusin", pause);
+  box.addEventListener("focusout", resume);
+  track.addEventListener("touchstart", pause, { passive: true });
+  track.addEventListener("touchend", () => setTimeout(resume, 4000), { passive: true });
 }
 
 /* ---------- 6. Top bar: mobile menu + shadow on scroll ---------- */

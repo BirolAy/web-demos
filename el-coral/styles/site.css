@@ -433,6 +433,26 @@ address { font-style: normal; }
 [data-preset="coral"] .hero__copy { position: relative; }
 [data-preset="coral"] .hero__copy::before { content: ""; position: absolute; inset: -40px -80px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 248, 249, .95), rgba(255, 248, 249, .7) 60%, transparent); }
 
+/* ---------- Bigger hero title + label ---------- */
+[data-preset="coral"] .hero__title { font-size: clamp(3rem, 8.6vw, 7.4rem); }
+[data-preset="coral"] .hero .eyebrow { font-size: clamp(.9rem, 1.15vw, 1.08rem); }
+
+/* ---------- Products: 3 + 3, symmetrical ---------- */
+@media (min-width: 768px) { .items { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1001px) { .items { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Small accent colour ("pop") next to the pink: stars, labels, dots ----------
+   --pop = decoration, --pop-text = the same colour dark enough for small text (4.5:1+). Chosen with data-accent on <html>. */
+[data-accent="pistacho"] { --pop: #7fae5a; --pop-text: #4f7d35; }
+[data-accent="menta"] { --pop: #4fa88f; --pop-text: #2a7362; }
+[data-accent="chocolate"] { --pop: #6b3d2c; --pop-text: #5b3426; }
+[data-accent="oro"] { --pop: #c9973f; --pop-text: #86601e; }
+[data-accent] .eyebrow { color: var(--pop-text); }
+[data-accent] .badge .star, [data-accent] .review:not(:nth-child(3n + 2)) .review__stars { color: var(--pop); }
+[data-accent] .nav a::after { background: var(--pop); }
+[data-accent] .about__facts li::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--pop); vertical-align: middle; }
+[data-accent] .quote { border-left-color: var(--pop); }
+
 /* ---------- Phone fixes ---------- */
 /* Nothing may stick out sideways: clip at the page edge (clip keeps the sticky top bar working) */
 main { overflow-x: clip; }

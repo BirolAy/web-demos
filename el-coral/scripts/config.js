@@ -84,6 +84,14 @@ const SHOP = {
     { name: "Miriam P.", text: "Perfecto! Encargamos una tarta personalizada. Buenísima! Y decorada con mucho gusto. Además muy amables. Un sitio de 10!" },
     { name: "Beatriz M.", text: "Si te gustan y saboreas los pasteles tienes que probar la enorme variedad que tienen aquí, para mí de los mejores de Zaragoza, una crema pastelera para chuparse los dedos, las tartas... recomendable al 100%!!" },
     { name: "Ma J.", text: "Pequeña pastelería de barrio en cuyo interior encierra sutiles y deliciosos sabores. La mejor pastelería del barrio de Delicias." },
+    { name: "Loreta G.", text: "Muy contenta. Encargué un roscón sin azúcar. Estaba espectacular. Lo recomiendo cien por cien. Volveré para comprar más cosas." },
+    { name: "Jennifer F.", text: "Pastelería en donde todo es casero. En donde puedes encontrar una variedad de pastelería y bollería increíble." },
+    { name: "Jp S.", text: "Excelente obrador tradicional. Desde la zona de atención al público se observa la zona de trabajo. Recomiendo sus magdalenas con chocolate y sus palmeras. Muy buena calidad y excelente precio." },
+    { name: "Fernando N.", text: "Excelente pastelería por su trato, respeto y atención al cliente. Sus productos son elaboraciones sobresalientes todos ellos, no hay más que probarlos." },
+    { name: "Ana M.", text: "Buenísimo sus roscones, pasteles sublimes. Nos encanta." },
+    { name: "Emilie G.", text: "Muy buena experiencia. Hoy compré muchos pasteles, que son preciosos, y la dependienta era muy simpática!" },
+    { name: "Stefan V.", text: "Una pastelería de 10. Recomendada 100%, siempre compramos algo cuando vamos a merendar con los suegros." },
+    { name: "Lucía G.", text: "Estaba muy bueno, la nata fresquísima, muy rico el bollo, muy esponjoso y no ha quedado nada." },
   ],
 
   // ---------- Opening hours (Delicias shop, from Google) ----------
