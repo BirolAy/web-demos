@@ -432,3 +432,31 @@ address { font-style: normal; }
 /* a soft white glow behind the words so they stay readable over the petals */
 [data-preset="coral"] .hero__copy { position: relative; }
 [data-preset="coral"] .hero__copy::before { content: ""; position: absolute; inset: -40px -80px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(255, 248, 249, .95), rgba(255, 248, 249, .7) 60%, transparent); }
+
+/* ---------- Phone fixes ---------- */
+/* Nothing may stick out sideways: clip at the page edge (clip keeps the sticky top bar working) */
+main { overflow-x: clip; }
+html { overflow-x: hidden; }
+@media (max-width: 767px) {
+  /* the text glow stays inside the screen */
+  [data-preset="coral"] .hero__copy::before { inset: -30px 0; }
+
+  /* "Llamar" sits top right, like on the laptop; no bar at the bottom */
+  .topbar__right .btn:not(.btn--back) { display: inline-flex; }
+  .callbar { display: none; }
+  .footer { padding-bottom: 28px; }
+
+  /* Photo rows slide by themselves instead of stacking (main.js adds hidden copies for a seamless loop) */
+  #servicios, #galeria { overflow: hidden; }
+  .items, .gallery { display: flex; gap: 14px; width: max-content; animation: slide-row 45s linear infinite; }
+  .gallery { animation-duration: 25s; }
+  .items .item { flex: 0 0 250px; }
+  .gallery figure { flex: 0 0 200px; }
+  .js .items .rv, .js .gallery .rv { opacity: 1; transform: none; }
+}
+@media (min-width: 768px) { .is-copy { display: none !important; } }
+@keyframes slide-row { to { transform: translateX(calc(-50% - 7px)); } }
+@media (prefers-reduced-motion: reduce) {
+  .items, .gallery { animation: none !important; }
+  #servicios, #galeria { overflow-x: auto; }
+}

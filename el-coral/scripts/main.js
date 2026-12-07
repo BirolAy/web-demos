@@ -285,10 +285,24 @@ function initForm() {
   });
 }
 
+/* ---------- 9. Phones: photo rows slide by themselves (CSS); a hidden copy makes the loop seamless ---------- */
+function initSlideRows() {
+  $$("[data-services], [data-gallery]").forEach((row) => {
+    Array.from(row.children).forEach((el) => {
+      const copy = el.cloneNode(true);
+      copy.className = el.className.replace(/\brv\b/, "") + " is-copy";
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelectorAll("img").forEach((img) => (img.alt = ""));
+      row.appendChild(copy);
+    });
+  });
+}
+
 /* ---------- Start ---------- */
 fillBasics();
 fillImages();
 fillLists();
+initSlideRows();
 fillHours();
 fillReviews();
 initMenu();
