@@ -494,3 +494,10 @@ html { overflow-x: hidden; }
 @media (max-width: 520px) {
   [data-accent="oro"] .hero .eyebrow { padding: 9px 16px; border-radius: 18px; letter-spacing: .1em; font-size: .78rem; line-height: 1.5; }
 }
+
+/* ---------- Quote: no side line; smaller text and bigger title on phones ---------- */
+[data-preset="coral"] .quote, [data-accent] .quote { border-left: 0; padding-left: 0; }
+@media (max-width: 767px) {
+  [data-preset="coral"] .quote p { font-size: 1.05rem; }
+  [data-preset="coral"] .hero__title { font-size: clamp(3.3rem, 14vw, 3.6rem); }
+}
