@@ -480,3 +480,17 @@ html { overflow-x: hidden; }
   .items, .gallery { animation: none !important; }
   #servicios, #galeria { overflow-x: auto; }
 }
+
+/* ---------- Hero label as a small gold badge, so it pops ---------- */
+[data-accent="oro"] .hero .eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 18px; border-radius: 99px;
+  background: #fbf1de; border: 1px solid #d9b46a;
+  color: #7a5518; font-weight: 700; letter-spacing: .14em;
+  box-shadow: 0 6px 18px -10px rgba(134, 96, 30, .55);
+}
+[data-accent="oro"] .hero .eyebrow::before,
+[data-accent="oro"] .hero .eyebrow::after { content: ""; width: 7px; height: 7px; flex: none; background: var(--pop); transform: rotate(45deg); }
+@media (max-width: 520px) {
+  [data-accent="oro"] .hero .eyebrow { padding: 9px 16px; border-radius: 18px; letter-spacing: .1em; font-size: .78rem; line-height: 1.5; }
+}
