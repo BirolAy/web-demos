@@ -29,12 +29,9 @@ const SHOP = {
   // ---------- Hero ----------
   hero: {
     eyebrow: "Pastelería artesana en Zaragoza · desde 1984",
-    title: "Tu tarta,\nlista para recoger.",
-    text: "Reserva tu roscón o tu tarta en un minuto y recógela en Delicias o en el Actur. Reservar es gratis: pagas al recoger.",
-    img: "images/hero.webp",
-    srcset: "images/hero-700.webp 700w, images/hero.webp 1024w",
-    alt: "El escaparate de El Coral, lleno de pasteles de colores sobre fondo rosa",
-    cta: "Reservar ahora",
+    title: "Tartas y pasteles\nhechos cada día.",
+    text: "Tartas, palmeras y bollería de nuestro obrador, en Delicias y en el Actur. ¿Una tarta por encargo? Llámanos y te la preparamos.",
+    cta: "Ver lo que hacemos",
   },
 
   highlights: [
@@ -57,21 +54,6 @@ const SHOP = {
       { name: "Pastelitos variados", desc: "Una vitrina llena de pasteles para todos los gustos. Ideal para una celebración improvisada.", price: "", img: "images/pastelitos.webp", alt: "Bandeja de pastelitos variados con red velvet y crema" },
       { name: "Clásicos de siempre", desc: "Bocaditos de nata, brevas de crema y roscones, como toda la vida.", price: "", img: "images/vitrina-tartas.webp", alt: "Vitrina rosa con tartas y pasteles clásicos" },
     ],
-  },
-
-  // ---------- Reservar: roscones y tartas (index.html #reservar, scripts/reserve.js) ----------
-  // TODO (confirm with the shop): fillings, sizes and "pagas al recoger" are a proposal for the demo.
-  reserve: {
-    title: "Reserva tu roscón o tu tarta",
-    intro: "Elige, dinos el día y la tienda, y te lo tenemos listo. Reservar es gratis: te llamamos para confirmar el precio y pagas al recoger.",
-    items: [
-      { id: "roscon", name: "Roscón de Reyes", desc: "Relleno de nata, o sin relleno.", img: "images/roscon.webp", alt: "Roscón relleno de nata con azúcar glas y fruta escarchada", fillings: ["Nata", "Sin relleno"] },
-      { id: "tarta", name: "Tarta para celebrar", desc: "Chocolate, frutos rojos, crema… Dinos sabor y mensaje.", img: "images/tartas.webp", alt: "Tartas de varios sabores", fillings: [] },
-      { id: "mousse", name: "Mousse de chocolate sin azúcar", desc: "Suave e intensa. Solo por encargo.", img: "images/mousse-sin-azucar.webp", alt: "Tarta de mousse de chocolate", fillings: [] },
-    ],
-    sizes: ["4–6", "8–10", "12 o más"],
-    shops: ["Delicias", "Actur"],
-    subject: "Nueva reserva desde la web",
   },
 
   // ---------- About ----------

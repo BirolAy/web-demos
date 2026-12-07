@@ -184,7 +184,7 @@ function initReveal() {
   items.forEach((el) => io.observe(el));
 }
 
-// Turns the red error state of one field on/off (contact form + reserve.js)
+// Turns the red error state of one field on/off
 function flag(box, bad) {
   box.classList.toggle("is-invalid", bad);
   const input = box.querySelector("input, textarea");

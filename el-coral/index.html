@@ -19,14 +19,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles/site.css?v=2">
+  <link rel="stylesheet" href="styles/site.css?v=3">
 
   <!-- boot.js runs first (loads the preset's fonts); the rest waits for the page -->
   <script src="scripts/boot.js?v=1"></script>
-  <script src="scripts/config.js?v=2" defer></script>
+  <script src="scripts/config.js?v=3" defer></script>
   <script src="scripts/mailer.js?v=1" defer></script>
   <script src="scripts/main.js?v=2" defer></script>
-  <script src="scripts/reserve.js?v=2" defer></script>
 </head>
 <body>
   <!-- Icon library, used with <use href="#i-..."> -->
@@ -44,7 +43,6 @@
   <header class="topbar" data-topbar>
     <a class="logo" href="#top"><span class="logo__dot" aria-hidden="true"></span><span data-s="shortName">Negocio</span></a>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#reservar">Reservar</a>
       <a href="#servicios" data-s="services.eyebrow">La carta</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#opiniones">Opiniones</a>
@@ -52,8 +50,7 @@
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="topbar__right">
-      <a class="btn btn--sm btn--ghost" href="tel:+34976000000" data-href="phone"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
-      <a class="btn btn--sm" href="#reservar">Reservar</a>
+      <a class="btn btn--sm" href="tel:+34976000000" data-href="phone"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
       <button class="round menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú" data-menu>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg>
       </button>
@@ -68,97 +65,16 @@
         <h1 class="hero__title display" id="hero-title" data-s="hero.title"></h1>
         <p class="hero__text" data-s="hero.text"></p>
         <div class="hero__btns">
-          <a class="btn" href="#reservar"><span data-s="hero.cta">Ver la carta</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+          <a class="btn" href="#servicios"><span data-s="hero.cta">Ver la carta</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
           <a class="btn btn--ghost" href="#" data-href="maps" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a>
         </div>
         <p class="badge" data-rating-badge><svg class="star" aria-hidden="true"><use href="#i-star"/></svg><strong data-rating></strong> en Google · <span data-rating-count></span> reseñas</p>
       </div>
-      <div class="hero__media" data-img="hero"></div>
     </section>
 
     <!-- ================= QUICK FACTS ================= -->
     <section class="wrap" aria-label="En resumen">
       <ul class="facts rv" data-highlights></ul>
-    </section>
-
-    <!-- ================= RESERVAR (roscones + tartas, scripts/reserve.js) ================= -->
-    <section class="section wrap" id="reservar" aria-labelledby="res-title">
-      <div class="section__head rv">
-        <p class="eyebrow">Reservar</p>
-        <h2 class="section__title display" id="res-title" data-s="reserve.title"></h2>
-        <p class="section__intro" data-s="reserve.intro"></p>
-      </div>
-
-      <form class="reserve" id="reserve-form" novalidate>
-        <fieldset class="reserve__step">
-          <legend><span class="step-n" aria-hidden="true">1</span>¿Qué quieres?</legend>
-          <div class="picks" data-res-items></div>
-        </fieldset>
-
-        <fieldset class="reserve__step" data-res-filling hidden>
-          <legend><span class="step-n" aria-hidden="true">2</span>Relleno</legend>
-          <div class="seg" data-res-fillings></div>
-        </fieldset>
-
-        <fieldset class="reserve__step">
-          <legend><span class="step-n" aria-hidden="true" data-step-n>2</span>¿Para cuántas personas?</legend>
-          <div class="seg" data-res-sizes></div>
-        </fieldset>
-
-        <fieldset class="reserve__step">
-          <legend><span class="step-n" aria-hidden="true" data-step-n>3</span>¿Cuándo y dónde lo recoges?</legend>
-          <div class="reserve__row">
-            <div class="field" data-rfield="date">
-              <label for="r-date">Día de recogida</label>
-              <input id="r-date" name="date" type="date" required>
-              <p class="field__err" id="err-r-date">Elige un día a partir de mañana (los lunes cerramos).</p>
-            </div>
-            <div class="field">
-              <span class="field__label" id="r-shop-label">Tienda</span>
-              <div class="seg" role="radiogroup" aria-labelledby="r-shop-label" data-res-shops></div>
-            </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="reserve__step">
-          <legend><span class="step-n" aria-hidden="true" data-step-n>4</span>Tus datos</legend>
-          <div class="reserve__row">
-            <div class="field" data-rfield="name">
-              <label for="r-name">Nombre</label>
-              <input id="r-name" name="name" type="text" autocomplete="name" maxlength="80" required>
-              <p class="field__err" id="err-r-name">Escribe tu nombre.</p>
-            </div>
-            <div class="field" data-rfield="phone">
-              <label for="r-phone">Teléfono</label>
-              <input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
-              <p class="field__err" id="err-r-phone">Escribe un teléfono (9 cifras).</p>
-            </div>
-          </div>
-          <div class="field">
-            <label for="r-note">Nota <span class="opt">(opcional)</span></label>
-            <input id="r-note" name="note" type="text" maxlength="200" placeholder="Por ejemplo: «Feliz cumple, Ana»">
-          </div>
-          <div class="hp" aria-hidden="true"><label>No rellenar <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <label class="toggle">
-            <span>Acepto la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a> y que me llamen para confirmar.</span>
-            <span class="switch"><input type="checkbox" name="consent" role="switch" required><span class="switch__track"></span><span class="switch__thumb"></span></span>
-          </label>
-        </fieldset>
-
-        <div class="reserve__foot">
-          <p class="reserve__sum" data-res-summary aria-live="polite"></p>
-          <button class="btn btn--big" type="submit" data-state="idle" data-res-submit>
-            <span class="btn__ic" aria-hidden="true">
-              <span class="state state--idle"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              <span class="state state--load"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg></span>
-              <span class="state state--done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-            </span>
-            <span data-res-label>Reservar gratis</span>
-          </button>
-          <p class="form__status" role="status" data-res-status></p>
-          <div class="demo-box" data-res-demo aria-live="polite"></div>
-        </div>
-      </form>
     </section>
 
     <!-- ================= SERVICES / MENU ================= -->
@@ -319,9 +235,6 @@
   </footer>
 
   <!-- Sticky call button on phones -->
-  <div class="callbar">
-    <a class="callbar__main" href="#reservar">Reservar tarta o roscón</a>
-    <a class="callbar__call" href="tel:+34976000000" data-href="phone" aria-label="Llamar"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
-  </div>
+  <a class="callbar" href="tel:+34976000000" data-href="phone"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
 </body>
 </html>
