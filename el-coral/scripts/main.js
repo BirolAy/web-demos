@@ -18,10 +18,11 @@ function esc(text) {
 const pick = (path) => path.split(".").reduce((obj, key) => (obj == null ? obj : obj[key]), SHOP);
 
 // An <img>, or a grey "Foto" box when the photo isn't ready yet
-function imgHTML(src, alt, { w = 1200, h = 900, eager = false } = {}) {
+function imgHTML(src, alt, { w = 1200, h = 900, eager = false, srcset = "", sizes = "" } = {}) {
   if (!src) return `<div class="ph-img" role="img" aria-label="Foto pendiente"><span>Foto</span></div>`;
   const load = eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
-  return `<img src="${esc(src)}" width="${w}" height="${h}" ${load} alt="${esc(alt || "")}">`;
+  const resp = srcset ? ` srcset="${esc(srcset)}" sizes="${esc(sizes)}"` : "";
+  return `<img src="${esc(src)}"${resp} width="${w}" height="${h}" ${load} alt="${esc(alt || "")}">`;
 }
 
 /* ---------- 1. Colours + simple text/links ---------- */
@@ -57,7 +58,7 @@ function fillBasics() {
 /* ---------- 2. Photos (hero + about) ---------- */
 function fillImages() {
   const slots = {
-    hero: [SHOP.hero?.img, SHOP.hero?.alt, { w: 1400, h: 1050, eager: true }],
+    hero: [SHOP.hero?.img, SHOP.hero?.alt, { w: 1400, h: 1050, eager: true, srcset: SHOP.hero?.srcset, sizes: "(max-width: 960px) 100vw, 50vw" }],
     about1: [SHOP.about?.img1, SHOP.about?.alt1, { w: 800, h: 1000 }],
     about2: [SHOP.about?.img2, SHOP.about?.alt2, { w: 900, h: 700 }],
   };
@@ -183,6 +184,17 @@ function initReveal() {
   items.forEach((el) => io.observe(el));
 }
 
+// Turns the red error state of one field on/off (contact form + reserve.js)
+function flag(box, bad) {
+  box.classList.toggle("is-invalid", bad);
+  const input = box.querySelector("input, textarea");
+  const err = box.querySelector(".field__err");
+  if (!input) return;
+  input.setAttribute("aria-invalid", String(bad));
+  if (bad && err) input.setAttribute("aria-describedby", err.id);
+  else input.removeAttribute("aria-describedby");
+}
+
 /* ---------- 8. Contact form (demo mode until a Web3Forms key exists) ---------- */
 function initForm() {
   const form = document.getElementById("contact-form");
@@ -192,17 +204,6 @@ function initForm() {
   const status = form.querySelector("[data-status]");
   const demo = form.querySelector("[data-demo]");
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-  // turn the red error state of one field on/off
-  const flag = (box, bad) => {
-    box.classList.toggle("is-invalid", bad);
-    const input = box.querySelector("input, textarea");
-    const err = box.querySelector(".field__err");
-    if (!input) return;
-    input.setAttribute("aria-invalid", String(bad));
-    if (bad && err) input.setAttribute("aria-describedby", err.id);
-    else input.removeAttribute("aria-describedby");
-  };
 
   // true when everything is filled in correctly
   function validate() {
@@ -266,7 +267,7 @@ function initForm() {
       label.textContent = "Enviado";
       if (result.demo) {
         status.textContent = "Modo demo: no se ha enviado nada todavía.";
-        demo.innerHTML = `<strong>Esto es lo que se enviaría a ${esc(SHOP.email.to)}</strong>Asunto: ${esc(subject)}\nNombre: ${esc(data.name)}\nTeléfono: ${esc(data.phone)}\nMensaje: ${esc(data.message)}`;
+        demo.innerHTML = `<strong>Esto es lo que recibiría la pastelería</strong>Asunto: ${esc(subject)}\nNombre: ${esc(data.name)}\nTeléfono: ${esc(data.phone)}\nMensaje: ${esc(data.message)}`;
         demo.classList.add("is-shown");
       } else {
         status.textContent = "¡Recibido! Te llamamos en cuanto lo veamos.";

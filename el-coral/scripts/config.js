@@ -28,12 +28,13 @@ const SHOP = {
 
   // ---------- Hero ----------
   hero: {
-    eyebrow: "Pastelería artesana desde 1984",
-    title: "Un escaparate\nque enamora.",
-    text: "Tartas, pasteles y bollería hechos cada día en nuestro obrador. Clásicos de toda la vida y creaciones nuevas cada temporada, en Delicias y en el Actur.",
+    eyebrow: "Pastelería artesana en Zaragoza · desde 1984",
+    title: "Tu tarta,\nlista para recoger.",
+    text: "Reserva tu roscón o tu tarta en un minuto y recógela en Delicias o en el Actur. Reservar es gratis: pagas al recoger.",
     img: "images/hero.webp",
+    srcset: "images/hero-700.webp 700w, images/hero.webp 1024w",
     alt: "El escaparate de El Coral, lleno de pasteles de colores sobre fondo rosa",
-    cta: "Ver lo que hacemos",
+    cta: "Reservar ahora",
   },
 
   highlights: [
@@ -46,8 +47,8 @@ const SHOP = {
   services: {
     eyebrow: "Nuestro obrador",
     title: "Lo que más os gusta",
-    intro: "Todo se hace en nuestro obrador, cada día. Esto es solo una parte: pásate a ver la vitrina.",
-    note: "Precios en tienda. Muchas tartas también por encargo.",
+    intro: "Hecho cada día en nuestro obrador. Esto es solo una parte de la vitrina.",
+    note: "Precios en tienda.",
     items: [
       { name: "Palmera de chocolate", desc: "Crujiente por fuera, irresistible por dentro. También de pistacho, de coco y con otros rellenos.", price: "", img: "images/palmera.webp", alt: "Palmera en forma de corazón bañada en chocolate" },
       { name: "Tartas", desc: "De chocolate, de frutos rojos, de crema… Enteras en la vitrina o por encargo para tu celebración.", price: "", img: "images/tartas.webp", alt: "Tartas de varios sabores en estanterías sobre fondo rosa" },
@@ -58,13 +59,28 @@ const SHOP = {
     ],
   },
 
+  // ---------- Reservar: roscones y tartas (index.html #reservar, scripts/reserve.js) ----------
+  // TODO (confirm with the shop): fillings, sizes and "pagas al recoger" are a proposal for the demo.
+  reserve: {
+    title: "Reserva tu roscón o tu tarta",
+    intro: "Elige, dinos el día y la tienda, y te lo tenemos listo. Reservar es gratis: te llamamos para confirmar el precio y pagas al recoger.",
+    items: [
+      { id: "roscon", name: "Roscón de Reyes", desc: "Relleno de nata, o sin relleno.", img: "images/roscon.webp", alt: "Roscón relleno de nata con azúcar glas y fruta escarchada", fillings: ["Nata", "Sin relleno"] },
+      { id: "tarta", name: "Tarta para celebrar", desc: "Chocolate, frutos rojos, crema… Dinos sabor y mensaje.", img: "images/tartas.webp", alt: "Tartas de varios sabores", fillings: [] },
+      { id: "mousse", name: "Mousse de chocolate sin azúcar", desc: "Suave e intensa. Solo por encargo.", img: "images/mousse-sin-azucar.webp", alt: "Tarta de mousse de chocolate", fillings: [] },
+    ],
+    sizes: ["4–6", "8–10", "12 o más"],
+    shops: ["Delicias", "Actur"],
+    subject: "Nueva reserva desde la web",
+  },
+
   // ---------- About ----------
   about: {
     eyebrow: "Nosotros",
     title: "Pastelería de barrio. Con alma de atelier.",
     text: [
-      "El Coral endulza Zaragoza desde 1984. Empezamos en Delicias, cerca de la estación, y hoy también nos encuentras en el Actur.",
-      "Mantenemos lo bueno de siempre (la crema pastelera, la nata, las palmeras) y cada temporada probamos sabores nuevos.",
+      "Desde 1984 en Delicias, y hoy también en el Actur.",
+      "Lo de siempre (crema pastelera, nata, palmeras) y sabores nuevos cada temporada.",
     ],
     facts: ["Obrador propio", "Tartas por encargo", "Dos tiendas en Zaragoza"],
     quote: { text: "Pastelería clásica de toda la vida en la ciudad con elaboración artesanal. Productos excelentes elaborados a diario.", who: "Juan U., en Google" },
@@ -102,14 +118,14 @@ const SHOP = {
 
   // ---------- Contact form ----------
   contact: {
-    title: "¿Una tarta para tu celebración?",
-    text: "Cuéntanos para cuándo la quieres y para cuántas personas, y te llamamos.",
-    placeholder: "Por ejemplo: una tarta de chocolate para 10 personas, para el sábado.",
-    subject: "Nuevo encargo desde la web",
+    title: "¿Otra pregunta?",
+    text: "Escríbenos y te llamamos.",
+    placeholder: "Por ejemplo: ¿tenéis algo sin gluten?",
+    subject: "Nuevo mensaje desde la web",
   },
 
   email: {
-    to: "solarparadoxx01@gmail.com",
+    // Web3Forms sends to the inbox the key was made with, so no address is needed in this public file.
     web3formsKey: "", // empty = demo mode
   },
 
