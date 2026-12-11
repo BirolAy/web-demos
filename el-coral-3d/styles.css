@@ -618,15 +618,15 @@ main:focus { outline: none; }
   .nav__links.is-open { opacity: 1; transform: none; pointer-events: auto; }
   .nav__link { padding: 12px 16px; font-size: 16px; border-radius: 8px; }
 
-  .hero { padding: 32px 20px 16px; }
+  .hero { padding: 24px 16px 8px; }
   .hero__grid { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; }
   .hero__text { order: -1; }
   .hero__title { font-size: clamp(36px, 10vw, 44px); }
-  .hero__lead { margin-top: 12px; font-size: 16px; }
-  .hero__actions { margin-top: 20px; }
+  .hero__lead { display: none; }             /* phones: the room goes to the cake */
+  .hero__actions { margin-top: 16px; }
   .hero__actions .btn { flex: 1; }
-  .hero__cake { transform: rotate(-6deg); }
-  .hero__cake::before { width: min(88%, 44vh); }
+  .hero__cake { transform: rotate(-6deg); margin: 0 -16px; }
+  .hero__cake::before { width: min(100%, 56vh); }
 
   .section { padding: 64px 20px 0; }
   .page > .section:last-child { padding-bottom: 64px; }
