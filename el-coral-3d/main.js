@@ -129,6 +129,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(
 const cake = document.getElementById("cake");
 const track = document.getElementById("heroTrack");
 const START_ANGLE = -30;
+const TURNS = 2.5;          // full spins over the pinned hero scroll
 let ticking = false;
 
 function turnCake() {
@@ -136,7 +137,7 @@ function turnCake() {
   if (!track.offsetParent) return;         // home page not showing
   const scrollable = track.offsetHeight - window.innerHeight;
   const done = Math.min(Math.max((window.scrollY - track.offsetTop) / scrollable, 0), 1);
-  cake.cameraOrbit = `${START_ANGLE + done * 360}deg 72deg 100%`;
+  cake.cameraOrbit = `${START_ANGLE + done * 360 * TURNS}deg 72deg 100%`;
 }
 window.addEventListener("scroll", () => {
   if (!ticking) { ticking = true; requestAnimationFrame(turnCake); }
