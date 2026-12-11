@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <!-- one 5-petal blossom, centred at 0,0 -->
+    <g id="f">
+      <g fill="#ffffff">
+        <ellipse cx="0" cy="-9" rx="6.5" ry="9"/>
+        <ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/>
+      </g>
+      <circle r="3.4" fill="#f3c95a"/>
+      <g fill="#e2a93a">
+        <circle cx="0" cy="-5" r="1"/><circle cx="4.7" cy="-1.5" r="1"/><circle cx="2.9" cy="4" r="1"/>
+        <circle cx="-2.9" cy="4" r="1"/><circle cx="-4.7" cy="-1.5" r="1"/>
+      </g>
+    </g>
+    <!-- closed bud -->
+    <g id="b"><ellipse rx="4.5" ry="6" fill="#ffffff"/><path d="M-4 3 Q0 9 4 3" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".7"/></g>
+  </defs>
+
+  <!-- branches -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" opacity=".55">
+    <path d="M10 40 Q60 55 95 30 M60 50 Q70 70 62 92" stroke-width="2"/>
+    <path d="M180 10 Q205 60 250 70 M215 52 Q240 40 262 20" stroke-width="2"/>
+    <path d="M40 200 Q95 180 130 210 M95 190 Q100 160 120 148" stroke-width="2"/>
+    <path d="M200 230 Q240 205 300 225 M250 214 Q262 250 252 280" stroke-width="2"/>
+    <path d="M140 110 Q160 125 175 160" stroke-width="1.6"/>
+  </g>
+
+  <!-- blossoms (some lighter for depth) -->
+  <use href="#f" transform="translate(95 30) rotate(10)"/>
+  <use href="#f" transform="translate(62 92) scale(.85) rotate(40)"/>
+  <use href="#f" transform="translate(250 70) rotate(-15)"/>
+  <use href="#f" transform="translate(262 20) scale(.7)" opacity=".75"/>
+  <use href="#f" transform="translate(130 210) scale(1.1) rotate(25)"/>
+  <use href="#f" transform="translate(120 148) scale(.75)" opacity=".8"/>
+  <use href="#f" transform="translate(300 225) rotate(5)"/>
+  <use href="#f" transform="translate(252 280) scale(.9) rotate(50)"/>
+  <use href="#f" transform="translate(175 160) scale(.8)" opacity=".85"/>
+  <use href="#f" transform="translate(20 290) scale(.65)" opacity=".6"/>
+  <use href="#f" transform="translate(190 300) scale(.55)" opacity=".55"/>
+  <use href="#b" transform="translate(10 40) rotate(-30)"/>
+  <use href="#b" transform="translate(40 200) rotate(-60)"/>
+  <use href="#b" transform="translate(180 10) rotate(20)"/>
+  <use href="#b" transform="translate(200 230) rotate(-40)"/>
+
+  <!-- loose petals -->
+  <g fill="#ffffff" opacity=".7">
+    <ellipse cx="300" cy="130" rx="4" ry="6" transform="rotate(30 300 130)"/>
+    <ellipse cx="30" cy="140" rx="3.5" ry="5.5" transform="rotate(-20 30 140)"/>
+    <ellipse cx="220" cy="140" rx="3" ry="5" transform="rotate(60 220 140)"/>
+    <ellipse cx="80" cy="260" rx="3.5" ry="5" transform="rotate(10 80 260)"/>
+  </g>
+</svg>
