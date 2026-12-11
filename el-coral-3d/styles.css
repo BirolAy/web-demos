@@ -68,22 +68,35 @@ button, input, select, textarea { font: inherit; color: inherit; }
 main:focus { outline: none; }
 
 /* ---------- Loader (signature: the shop's blossom wallpaper) ---------- */
+/* One big round disc that covers the screen. It only ever changes `transform`
+   and `opacity`, which the graphics chip animates without repainting the pattern. */
 .loader {
   position: fixed;
   inset: 0;
   z-index: 100;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader.is-shown,
+.loader.is-entering,
+.loader.is-leaving { visibility: visible; pointer-events: auto; }
+.loader__disc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150vmax;                  /* radius 75vmax: reaches every corner */
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  border-radius: 50%;
   display: grid;
   place-items: center;
   background: var(--accent) url("assets/blossom.svg") repeat;
   background-size: 300px 300px;
-  visibility: hidden;
-  clip-path: circle(75vmax at 50% 50%);
-  will-change: clip-path;
+  will-change: transform;
+  backface-visibility: hidden;
 }
-.loader.is-shown,
-.loader.is-entering,
-.loader.is-leaving { visibility: visible; }
-.loader::before {                 /* clears the pattern right behind the logo */
+.loader__disc::before {           /* clears the pattern right behind the logo */
   content: "";
   grid-area: 1 / 1;
   width: min(76vw, 400px);
@@ -99,16 +112,21 @@ main:focus { outline: none; }
   color: #fff;
   --logo-cut: var(--accent);
 }
-.loader.is-entering { animation: circleIn .55s var(--ease) both; }
-@keyframes circleIn {
-  from { clip-path: circle(0 at 50% 100%); }
-  to   { clip-path: circle(75vmax at 50% 50%); }
+
+/* a circle grows up out of the bottom edge until it covers the page */
+.loader.is-entering .loader__disc { animation: discIn .6s cubic-bezier(.65, 0, .35, 1) both; }
+@keyframes discIn {
+  from { transform: translateY(50vh) scale(0); }
+  to   { transform: none; }
 }
-.loader.is-leaving { animation: circleOut .9s cubic-bezier(.5, 0, .2, 1) both; }
-@keyframes circleOut {
-  from { clip-path: circle(75vmax at 50% 50%); }
-  to   { clip-path: circle(0 at 50% 100%); }
+/* the circle shrinks and sinks into the bottom edge, ending as a vanishing semicircle */
+.loader.is-leaving .loader__disc { animation: discOut 1s cubic-bezier(.65, 0, .35, 1) both; }
+@keyframes discOut {
+  from { transform: none; }
+  to   { transform: translateY(50vh) scale(0); }
 }
+.loader.is-leaving .loader__logo { animation: logoFade .35s ease-out both; }
+@keyframes logoFade { to { opacity: 0; } }
 
 /* ---------- Navbar ---------- */
 .nav {
@@ -625,6 +643,8 @@ main:focus { outline: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .loader.is-entering .loader__disc,
+  .loader.is-leaving .loader__disc { animation: none; }
   .loader.is-entering { animation: fadeIn .2s both; }
   .loader.is-leaving  { animation: fadeOut .3s both; }
   @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }

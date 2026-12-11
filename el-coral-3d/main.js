@@ -8,7 +8,7 @@ const pageNames = pages.map((p) => p.dataset.page);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const T = reduceMotion
   ? { minShow: 200, enter: 200, hold: 50, leave: 300 }
-  : { minShow: 700, enter: 550, hold: 120, leave: 900 };
+  : { minShow: 700, enter: 600, hold: 120, leave: 1000 };
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let busy = true;            // stays true until the first loader has gone
@@ -90,6 +90,7 @@ async function goTo(name, push = true) {
   window.scrollTo(0, 0);
   turnCake();
   await wait(T.hold);
+  await nextFrame();                       // new page is drawn before the cover moves
   await coverOut();
   document.getElementById("pages").focus({ preventScroll: true });
   busy = false;
@@ -208,9 +209,16 @@ form.addEventListener("submit", async (e) => {
 history.scrollRestoration = "manual";     // every page starts at the top
 setPage(pageFromHash());
 const started = performance.now();
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+const cakeReady = () => (cake.loaded ? Promise.resolve()
+  : new Promise((r) => cake.addEventListener("load", r, { once: true })));
+
 window.addEventListener("load", async () => {
   const left = T.minShow - (performance.now() - started);
   if (left > 0) await wait(left);
+  // the cake's first draw is heavy: let it happen behind the cover, not during the exit
+  if (pageFromHash() === "inicio") await Promise.race([cakeReady(), wait(4000)]);
+  await nextFrame();
   await coverOut();
   firstLoadDone = true;
   busy = false;
