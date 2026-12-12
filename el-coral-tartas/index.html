@@ -12,12 +12,12 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <!-- fetched early, side by side, so the first cover is shorter on phones -->
-  <link rel="preload" href="assets/el-coral-cake.glb?v=15" as="fetch" type="model/gltf-binary" crossorigin>
+  <link rel="preload" href="assets/el-coral-cake.glb?v=16" as="fetch" type="model/gltf-binary" crossorigin>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
   <noscript><style>.loader{display:none}.page{display:block}body.is-loading{overflow:auto}.is-covered .hero *{opacity:1}</style></noscript>
 </head>
 <body class="is-loading is-covered">
@@ -95,7 +95,7 @@
             </div>
           </div>
           <div class="hero__cake stand">
-            <model-viewer id="cake" src="assets/el-coral-cake.glb?v=15" field-of-view="26deg" environment-image="neutral" exposure="0.85" tone-mapping="neutral" shadow-intensity="0.6" shadow-softness="1" disable-zoom disable-pan interaction-prompt="none"
+            <model-viewer id="cake" src="assets/el-coral-cake.glb?v=16" field-of-view="26deg" environment-image="neutral" exposure="0.85" tone-mapping="neutral" shadow-intensity="0.6" shadow-softness="1" disable-zoom disable-pan interaction-prompt="none"
                 alt="Tarta 3D de El Coral con papel de oblea, rosas y una tarjeta con el nombre"
                 camera-orbit="-14deg 72deg 110%" interpolation-decay="90" loading="eager"></model-viewer>
           </div>
@@ -121,7 +121,7 @@
       <section id="galeria" aria-labelledby="t-galeria">
         <div class="section head-row reveal">
           <h2 class="h2" id="t-galeria">Galería</h2>
-          <button type="button" class="pause" data-pause="strip" aria-pressed="false"><span class="pause__icon" aria-hidden="true"></span>Pausar</button>
+          <button type="button" class="pause" id="stripPause" aria-pressed="false"><span class="pause__icon" aria-hidden="true"></span>Pausar</button>
         </div>
         <div class="strip reveal">
           <div class="strip__track" id="strip">
@@ -139,26 +139,23 @@
 
       <section class="section cake" id="tarta" aria-labelledby="t-tarta">
         <div class="cake__left reveal">
-          <div class="head-row">
-            <h2 class="h2" id="t-tarta">Nuestra tarta</h2>
-            <button type="button" class="pause" data-pause="spin" aria-pressed="false"><span class="pause__icon" aria-hidden="true"></span>Pausar</button>
-          </div>
+          <h2 class="h2" id="t-tarta">Nuestra tarta</h2>
           <div class="cake__view stand">
-            <model-viewer id="spin" src="assets/el-coral-cake.glb?v=15" field-of-view="26deg" environment-image="neutral" exposure="0.85" tone-mapping="neutral" shadow-intensity="0.6" shadow-softness="1" disable-zoom disable-pan interaction-prompt="none"
+            <model-viewer id="spin" src="assets/el-coral-cake.glb?v=16" field-of-view="26deg" environment-image="neutral" exposure="0.85" tone-mapping="neutral" shadow-intensity="0.6" shadow-softness="1" disable-zoom disable-pan interaction-prompt="none"
                 alt="La misma tarta 3D girando; arrástrala para verla por todos los lados"
                 camera-orbit="0deg 74deg 112%" camera-controls touch-action="pan-y"
                 auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" loading="lazy"></model-viewer>
           </div>
         </div>
         <div>
-          <h3 class="h2 reveal">Las mejores tartas a medida</h3>
+          <h3 class="h2 reveal">Así trabajamos en el obrador</h3>
           <div class="tiles">
-            <button type="button" class="zoom reveal"><img src="assets/img/tarta-floral.webp" alt="Tarta blanca con volantes de crema y flores naturales" loading="lazy" width="600" height="750"></button>
-            <button type="button" class="zoom reveal"><img src="assets/img/tarta-mariposas-rosa.webp" alt="Tarta alta rosa con mariposas, merengues y corazones de chocolate" loading="lazy" width="600" height="750"></button>
-            <button type="button" class="zoom reveal"><img src="assets/img/corazon-vintage.webp" alt="Tarta en forma de corazón lila con decoración de manga" loading="lazy" width="600" height="750"></button>
-            <button type="button" class="zoom reveal"><img src="assets/img/tarta-flores.webp" alt="Tarta blanca cubierta de margaritas y rosas" loading="lazy" width="600" height="750"></button>
-            <button type="button" class="zoom reveal"><img src="assets/img/tarta-mariposa.webp" alt="Tarta con forma de mariposa en tonos pastel" loading="lazy" width="600" height="750"></button>
-            <button type="button" class="zoom reveal"><img src="assets/img/corazon-love.webp" alt="Mousse rojo brillante en forma de corazón con la palabra love" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/obrador-alisar.webp" alt="Manos alisando la nata de una tarta con una espátula" loading="lazy" width="640" height="640"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/obrador-relleno.webp" alt="Manos colocando la tapa de un brazo relleno de nata" loading="lazy" width="640" height="640"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/obrador-hojaldre.webp" alt="Pastelero estirando la masa de hojaldre en la laminadora" loading="lazy" width="640" height="640"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/obrador-crema.webp" alt="Espátula extendiendo crema sobre una palmera" loading="lazy" width="640" height="512"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/obrador-limon.webp" alt="Manos con un cuchillo a punto de cortar un mousse de limón" loading="lazy" width="640" height="640"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/obrador-batidora.webp" alt="Batidora roja montando crema en el obrador" loading="lazy" width="640" height="640"></button>
           </div>
         </div>
       </section>
@@ -332,7 +329,7 @@
   </dialog>
 
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js" integrity="sha384-sr9b4Ux0WhAUGclJ0ym0FSY2zSOMmNSn0bP/SA0e6bNCrpn/5W3QL8mm+LdlQMKw" crossorigin="anonymous"></script>
-  <script src="site-info.js?v=15" defer></script>
-  <script src="main.js?v=15" defer></script>
+  <script src="site-info.js?v=16" defer></script>
+  <script src="main.js?v=16" defer></script>
 </body>
 </html>

@@ -194,12 +194,10 @@ if (reduceMotion) {
     strip.append(copy);
   });
 }
-document.querySelectorAll("[data-pause]").forEach((btn) => btn.addEventListener("click", () => {
-  const paused = btn.getAttribute("aria-pressed") !== "true";
-  btn.setAttribute("aria-pressed", String(paused));
-  if (btn.dataset.pause === "strip") strip.classList.toggle("is-paused", paused);
-  else spin.toggleAttribute("auto-rotate", !paused);
-}));
+const stripPause = document.getElementById("stripPause");
+stripPause.addEventListener("click", () => {
+  stripPause.setAttribute("aria-pressed", String(strip.classList.toggle("is-paused")));
+});
 
 // ---------- Buttons: the light follows the pointer ----------
 document.querySelectorAll(".btn").forEach((btn) => btn.addEventListener("pointermove", (e) => {
