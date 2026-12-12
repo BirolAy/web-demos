@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Only these places may run code, load files or receive the contact form -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob: https://ajax.googleapis.com https://www.gstatic.com; worker-src blob:; connect-src 'self' blob: data: https://www.gstatic.com https://api.web3forms.com; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://www.google.com; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>El Coral · Pastelería Obrador en Zaragoza</title>
+  <meta name="description" content="Tartas artesanas hechas en nuestro obrador de Zaragoza desde 1984. Encarga tu tarta en El Coral, C. de Leonardo Torres Quevedo 23-25.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <!-- fetched early, side by side, so the first cover is shorter on phones -->
+  <link rel="preload" href="assets/el-coral-cake.glb?v=15" as="fetch" type="model/gltf-binary" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <noscript><style>.loader{display:none}.page{display:block}body.is-loading{overflow:auto}.is-covered .hero *{opacity:1}</style></noscript>
+</head>
+<body class="is-loading is-covered">
+
+  <!-- Shared logo, drawn once and reused -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="wrapClip"><path d="M58 86 L142 86 L131 128 L69 128 Z"/></clipPath>
+    </defs>
+    <symbol id="logo" viewBox="0 0 200 200">
+      <circle cx="100" cy="110" r="84" fill="none" stroke="currentColor" stroke-width="3.2"/>
+      <circle cx="100" cy="30" r="12" fill="currentColor"/>
+      <path d="M93 25 a8 8 0 0 1 9 -3" fill="none" stroke-width="2" stroke-linecap="round" opacity=".7" style="stroke: var(--logo-cut, #fff)"/>
+      <path d="M72 58 C72 40, 90 36, 100 40 C112 36, 130 42, 128 58 C120 62, 80 62, 72 58 Z" fill="currentColor"/>
+      <path d="M50 78 C48 60, 70 56, 82 60 C95 64, 112 64, 124 58 C142 54, 154 64, 150 80 C130 88, 70 88, 50 78 Z" fill="currentColor"/>
+      <path d="M80 62 C92 68, 112 68, 126 60" fill="none" stroke-width="3" stroke-linecap="round" style="stroke: var(--logo-cut, #fff)"/>
+      <g clip-path="url(#wrapClip)">
+        <rect x="56" y="86" width="90" height="44" fill="currentColor"/>
+        <g stroke-width="1.6" style="stroke: var(--logo-cut, #fff)">
+          <line x1="62" y1="86" x2="71" y2="128"/><line x1="68" y1="86" x2="75.5" y2="128"/>
+          <line x1="74" y1="86" x2="80" y2="128"/><line x1="80" y1="86" x2="84.5" y2="128"/>
+          <line x1="86" y1="86" x2="89" y2="128"/><line x1="92" y1="86" x2="93.5" y2="128"/>
+          <line x1="98" y1="86" x2="98" y2="128"/><line x1="104" y1="86" x2="102.5" y2="128"/>
+          <line x1="110" y1="86" x2="107" y2="128"/><line x1="116" y1="86" x2="111.5" y2="128"/>
+          <line x1="122" y1="86" x2="116" y2="128"/><line x1="128" y1="86" x2="120.5" y2="128"/>
+          <line x1="134" y1="86" x2="125" y2="128"/><line x1="140" y1="86" x2="129.5" y2="128"/>
+        </g>
+      </g>
+      <text x="100" y="158" text-anchor="middle" class="logo-script" fill="currentColor">El Coral</text>
+      <text x="100" y="173" text-anchor="middle" class="logo-caps" fill="currentColor">PASTELERÍA</text>
+      <line x1="78" y1="178" x2="122" y2="178" stroke="currentColor" stroke-width="1.2"/>
+      <text x="100" y="188" text-anchor="middle" class="logo-caps" fill="currentColor">OBRADOR</text>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- Loading / page-change cover -->
+  <div class="loader is-shown" id="loader" aria-hidden="true">
+    <div class="loader__disc"><svg class="loader__logo"><use href="#logo"/></svg></div>
+  </div>
+
+  <a class="skip" href="#pages">Saltar al contenido</a>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="#inicio" class="nav__logo" aria-label="El Coral Pastelería Obrador, inicio">
+        <svg aria-hidden="true"><use href="#logo"/></svg>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Principal">
+        <a href="#inicio" class="nav__link">Inicio</a>
+        <a href="#menu" class="nav__link">Menú</a>
+        <a href="#medida" class="nav__link">A medida</a>
+        <a href="#ubicacion" class="nav__link">Ubicación</a>
+      </nav>
+      <button class="nav__burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="pages" tabindex="-1">
+
+    <!-- ===================== INICIO ===================== -->
+    <div class="page" id="inicio">
+
+      <div class="hero-track" id="heroTrack">
+        <div class="corners" aria-hidden="true"></div>
+        <section class="hero" aria-labelledby="t-hero">
+          <div class="hero__text">
+            <h1 class="hero__title" id="t-hero"><span class="word" style="--i:0">Tartas</span> <span class="word" style="--i:1">artesanas</span> <span class="word" style="--i:2">hechas</span> <span class="word" style="--i:3">en</span> <span class="word" style="--i:4"><span class="hand">Zaragoza</span></span></h1>
+            <div class="hero__actions">
+              <a href="#galeria" class="btn btn--xl btn--primary" style="--i:0">Ver galería<svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a href="#contacto" class="btn btn--xl btn--soft" style="--i:1">Contacto</a>
+            </div>
+          </div>
+          <div class="hero__cake stand">
+            <model-viewer id="cake" src="assets/el-coral-cake.glb?v=15" field-of-view="26deg" environment-image="neutral" exposure="0.85" tone-mapping="neutral" shadow-intensity="0.6" shadow-softness="1" disable-zoom disable-pan interaction-prompt="none"
+                alt="Tarta 3D de El Coral con papel de oblea, rosas y una tarjeta con el nombre"
+                camera-orbit="-14deg 72deg 110%" interpolation-decay="90" loading="eager"></model-viewer>
+          </div>
+        </section>
+      </div>
+
+      <section class="section us" id="nosotros" aria-labelledby="t-nosotros">
+        <div class="us__photo reveal">
+          <h2 class="h2" id="t-nosotros">Nosotros</h2>
+          <img src="assets/img/fachada.webp" alt="Fachada rosa de la pastelería El Coral, con flores y el rótulo «Desde 1984»" loading="lazy" width="720" height="790">
+        </div>
+        <div class="us__text reveal">
+          <p class="us__line">Hecho con confianza y cariño</p>
+          <p>El Coral abrió en 1984 en el barrio de Delicias, en Zaragoza. Somos pastelería y obrador: lo que llena nuestra vitrina se hace en casa.</p>
+          <p>Junto a los clásicos, como el milhojas y las palmeras, preparamos tartas a medida para bodas, comuniones y cumpleaños.</p>
+          <a class="rating" data-shop-href="mapsUrl" href="#" target="_blank" rel="noopener noreferrer">
+            <span class="rating__stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <span><strong data-shop="rating">4,6</strong> en Google · <span data-shop="reviewCount">177</span> reseñas</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="galeria" aria-labelledby="t-galeria">
+        <div class="section head-row reveal">
+          <h2 class="h2" id="t-galeria">Galería</h2>
+          <button type="button" class="pause" data-pause="strip" aria-pressed="false"><span class="pause__icon" aria-hidden="true"></span>Pausar</button>
+        </div>
+        <div class="strip reveal">
+          <div class="strip__track" id="strip">
+            <button type="button" class="zoom"><img src="assets/img/vitrina-dulces.webp" alt="Mostrador con pasteles de colores" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom"><img src="assets/img/vitrina-tartas.webp" alt="Vitrina rosa llena de tartas" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom"><img src="assets/img/croissants-pistacho.webp" alt="Croissants rellenos de pistacho y chocolate" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom"><img src="assets/img/mousse-pera.webp" alt="Mousse en forma de pera cortado por la mitad" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom"><img src="assets/img/tarta-coco.webp" alt="Tarta de coco con fruta fresca" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom"><img src="assets/img/vitrina-mousses.webp" alt="Tartas de mousse en la vitrina" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom"><img src="assets/img/palmera-chocolate.webp" alt="Palmera gigante bañada en chocolate" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom"><img src="assets/img/mousse-limon.webp" alt="Mousse con forma de limón" loading="lazy" width="600" height="750"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cake" id="tarta" aria-labelledby="t-tarta">
+        <div class="cake__left reveal">
+          <div class="head-row">
+            <h2 class="h2" id="t-tarta">Nuestra tarta</h2>
+            <button type="button" class="pause" data-pause="spin" aria-pressed="false"><span class="pause__icon" aria-hidden="true"></span>Pausar</button>
+          </div>
+          <div class="cake__view stand">
+            <model-viewer id="spin" src="assets/el-coral-cake.glb?v=15" field-of-view="26deg" environment-image="neutral" exposure="0.85" tone-mapping="neutral" shadow-intensity="0.6" shadow-softness="1" disable-zoom disable-pan interaction-prompt="none"
+                alt="La misma tarta 3D girando; arrástrala para verla por todos los lados"
+                camera-orbit="0deg 74deg 112%" camera-controls touch-action="pan-y"
+                auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" loading="lazy"></model-viewer>
+          </div>
+        </div>
+        <div>
+          <h3 class="h2 reveal">Las mejores tartas a medida</h3>
+          <div class="tiles">
+            <button type="button" class="zoom reveal"><img src="assets/img/tarta-floral.webp" alt="Tarta blanca con volantes de crema y flores naturales" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/tarta-mariposas-rosa.webp" alt="Tarta alta rosa con mariposas, merengues y corazones de chocolate" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/corazon-vintage.webp" alt="Tarta en forma de corazón lila con decoración de manga" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/tarta-flores.webp" alt="Tarta blanca cubierta de margaritas y rosas" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/tarta-mariposa.webp" alt="Tarta con forma de mariposa en tonos pastel" loading="lazy" width="600" height="750"></button>
+            <button type="button" class="zoom reveal"><img src="assets/img/corazon-love.webp" alt="Mousse rojo brillante en forma de corazón con la palabra love" loading="lazy" width="600" height="750"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contacto" aria-labelledby="t-contacto">
+        <div class="contact__intro reveal">
+          <h2 class="h2" id="t-contacto">Contacto</h2>
+          <p>Cuéntanos qué celebras y para cuándo. Te respondemos con el precio antes de confirmar nada.</p>
+          <a class="link" data-shop-href="instagram" href="#" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Escríbenos por Instagram</a>
+        </div>
+        <form class="form reveal" id="orderForm" novalidate>
+          <fieldset class="group">
+            <legend class="h3">Tus datos</legend>
+            <label class="field"><span>Nombre</span><input name="nombre" autocomplete="name" maxlength="80" required></label>
+            <label class="field"><span>Teléfono o email</span><input name="contacto" maxlength="120" required></label>
+          </fieldset>
+          <fieldset class="group">
+            <legend class="h3">Tu tarta</legend>
+            <label class="field"><span>¿Qué celebras?</span>
+              <select name="ocasion" required>
+                <option value="">Elige una opción</option>
+                <option>Cumpleaños</option><option>Boda</option><option>Comunión</option><option>Bautizo</option><option>Aniversario</option><option>Otra cosa</option>
+              </select>
+            </label>
+            <label class="field"><span>¿Para qué día?</span><input type="date" name="fecha" id="pickupDate" required></label>
+            <label class="field"><span>¿Para cuántas personas?</span><input type="number" name="personas" inputmode="numeric" min="1" max="500" required></label>
+            <label class="field"><span>Sabor y relleno <i>(opcional)</i></span><input name="sabor" maxlength="200" placeholder="Chocolate, nata, fruta…"></label>
+            <label class="field"><span>Texto en la tarta <i>(opcional)</i></span><input name="texto" maxlength="80" placeholder="Felicidades, Lucía"></label>
+            <label class="field"><span>Alergias <i>(opcional)</i></span><input name="alergias" maxlength="200" placeholder="Frutos secos, gluten…"></label>
+          </fieldset>
+          <div class="field">
+            <label for="idea">Tu idea</label>
+            <div class="idea">
+              <textarea id="idea" name="mensaje" rows="4" maxlength="1500" placeholder="Colores, decoración, tema, forma, pisos…" required></textarea>
+              <ul class="idea__photos" id="photoList"></ul>
+              <div class="idea__bar">
+                <span class="idea__add">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>Añadir fotos
+                  <input type="file" id="photoInput" accept="image/*" multiple aria-label="Añadir fotos" aria-describedby="photoStatus">
+                </span>
+                <span class="idea__count" id="photoStatus" role="status">Hasta 3 fotos</span>
+              </div>
+            </div>
+          </div>
+          <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="switch"><span>Acepto que El Coral use estos datos solo para responderme</span><input type="checkbox" role="switch" name="privacidad" required></label>
+          <button class="btn btn--primary btn--block" type="submit">Enviar encargo</button>
+          <p class="form__status" id="formStatus" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- ===================== MENÚ ===================== -->
+    <div class="page" id="menu">
+      <header class="page-head">
+        <h1 class="h1">Menú</h1>
+        <p class="lead">Todo sale de nuestro obrador. Las tartas se hacen por encargo.</p>
+      </header>
+      <section class="section" aria-labelledby="t-tartas">
+        <h2 class="h2" id="t-tartas">Tartas</h2>
+        <div class="cards">
+          <article class="card reveal"><img src="assets/img/tarta-floral.webp" alt="Tarta blanca con volantes de crema y flores naturales" loading="lazy" width="600" height="750"><h3 class="card__title">Tarta floral</h3><p class="card__type">Bodas y comuniones</p></article>
+          <article class="card reveal"><img src="assets/img/tarta-tropical.webp" alt="Tarta de mousse con brillo de maracuyá y frutos rojos" loading="lazy" width="600" height="750"><h3 class="card__title">Tarta tropical</h3><p class="card__type">Mousse</p></article>
+          <article class="card reveal"><img src="assets/img/corazon-vintage.webp" alt="Tarta en forma de corazón lila con decoración de manga" loading="lazy" width="600" height="750"><h3 class="card__title">Corazón vintage</h3><p class="card__type">Cumpleaños</p></article>
+          <article class="card reveal"><img src="assets/img/tarta-mariposas-rosa.webp" alt="Tarta alta rosa con mariposas, merengues y corazones de chocolate" loading="lazy" width="600" height="750"><h3 class="card__title">Mariposas rosa</h3><p class="card__type">Cumpleaños</p></article>
+          <article class="card reveal"><img src="assets/img/tarta-flores.webp" alt="Tarta blanca cubierta de margaritas y rosas" loading="lazy" width="600" height="750"><h3 class="card__title">Tarta de flores</h3><p class="card__type">Celebraciones</p></article>
+          <article class="card reveal"><img src="assets/img/corazon-love.webp" alt="Mousse rojo brillante en forma de corazón con la palabra love" loading="lazy" width="600" height="750"><h3 class="card__title">Corazón «Love»</h3><p class="card__type">San Valentín</p></article>
+          <article class="card reveal"><img src="assets/img/tarta-mariposa.webp" alt="Tarta con forma de mariposa en tonos pastel" loading="lazy" width="600" height="750"><h3 class="card__title">Tarta mariposa</h3><p class="card__type">Infantil</p></article>
+          <article class="card reveal"><img src="assets/img/milhojas.webp" alt="Milhojas de hojaldre con nata y fruta" loading="lazy" width="600" height="750"><h3 class="card__title">Milhojas</h3><p class="card__type">Clásicas</p></article>
+          <article class="card reveal"><img src="assets/img/tarta-chocolate.webp" alt="Tarta cubierta de chocolate con lazo de chocolate" loading="lazy" width="600" height="750"><h3 class="card__title">Tarta de chocolate</h3><p class="card__type">Clásicas</p></article>
+          <article class="card reveal"><img src="assets/img/tarta-corte.webp" alt="Corte de tarta de mousse con capas de coco y maracuyá" loading="lazy" width="600" height="750"><h3 class="card__title">Por dentro</h3><p class="card__type">Mousse</p></article>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="t-pasteleria">
+        <h2 class="h2" id="t-pasteleria">Pastelería</h2>
+        <div class="cards">
+          <article class="card reveal"><img src="assets/img/croissants-pistacho.webp" alt="Croissants rellenos de pistacho y chocolate" loading="lazy" width="600" height="750"><h3 class="card__title">Croissants rellenos</h3><p class="card__type">Bollería</p></article>
+          <article class="card reveal"><img src="assets/img/palmera-chocolate.webp" alt="Palmera gigante bañada en chocolate" loading="lazy" width="600" height="750"><h3 class="card__title">Palmera de chocolate</h3><p class="card__type">Bollería</p></article>
+          <article class="card reveal"><img src="assets/img/pasteles.webp" alt="Pasteles individuales variados" loading="lazy" width="600" height="750"><h3 class="card__title">Pasteles variados</h3><p class="card__type">Individuales</p></article>
+          <article class="card reveal"><img src="assets/img/mousse-pera.webp" alt="Mousse en forma de pera cortado por la mitad" loading="lazy" width="600" height="750"><h3 class="card__title">Mousse de pera</h3><p class="card__type">Individuales</p></article>
+          <article class="card reveal"><img src="assets/img/mousse-limon.webp" alt="Mousse con forma de limón" loading="lazy" width="600" height="750"><h3 class="card__title">Mousse de limón</h3><p class="card__type">Individuales</p></article>
+          <article class="card reveal"><img src="assets/img/roscon.webp" alt="Roscón de Reyes relleno de nata" loading="lazy" width="600" height="750"><h3 class="card__title">Roscón de Reyes</h3><p class="card__type">De temporada</p></article>
+        </div>
+      </section>
+      <section class="section reveal">
+        <div class="band">
+          <h2 class="band__title">¿Tienes algo que celebrar?</h2>
+          <p class="band__text">Cuéntanos tu idea y te preparamos la tarta a medida</p>
+          <a href="#contacto" class="btn btn--light">Encarga tu tarta</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== A MEDIDA ===================== -->
+    <div class="page" id="medida">
+      <header class="page-head">
+        <h1 class="h1">Tu tarta, a medida</h1>
+        <p class="lead">Para bodas, comuniones y cumpleaños. Diseñamos contigo el tamaño, el sabor y la decoración.</p>
+      </header>
+      <section class="section" aria-label="Cómo encargar">
+        <ol class="steps">
+          <li class="reveal"><strong>Cuéntanos tu idea</strong><span>Qué celebras, para cuántos y para qué día. Una foto por Instagram también ayuda.</span></li>
+          <li class="reveal"><strong>Te damos el precio</strong><span>Depende del tamaño, el sabor y la decoración. No confirmas nada hasta verlo.</span></li>
+          <li class="reveal"><strong>Recógela en la tienda</strong><span>Te espera en C. de Leonardo Torres Quevedo, 23‑25.</span></li>
+        </ol>
+      </section>
+      <section class="section" aria-labelledby="t-opiniones">
+        <h2 class="h2" id="t-opiniones">Lo que dicen de nosotros</h2>
+        <ul class="reviews__list">
+          <li class="review"><p>“Pastelería en donde todo es casero. En donde puedes encontrar una variedad de pastelería y bollería increíble.”</p><span>Jennifer F. · Google</span></li>
+          <li class="review"><p>“Difícilmente se puede encontrar en la ciudad un sitio mejor para encargar una tarta.”</p><span>Fernando N. · Google</span></li>
+          <li class="review"><p>“Para mí la mejor pastelería de Delicias… su milhojas es de las mejores que he probado.”</p><span>Oscar · Google</span></li>
+        </ul>
+      </section>
+      <section class="section faq" aria-labelledby="t-faq">
+        <h2 class="h2" id="t-faq">Preguntas frecuentes</h2>
+        <div class="faq__list">
+          <details><summary>¿Con cuánta antelación tengo que encargar?</summary><p>Cuanto antes, mejor. Para tartas personalizadas escríbenos con unos días de margen y te confirmamos si llegamos a la fecha.</p></details>
+          <details><summary>¿Dónde se recogen los encargos?</summary><p>En nuestra tienda de C. de Leonardo Torres Quevedo, 23-25 (Delicias). Los lunes estamos cerrados.</p></details>
+          <details><summary>¿Hacéis tartas sin azúcar?</summary><p>Sí, por encargo tenemos opciones sin azúcar. Indícalo en el formulario.</p></details>
+          <details><summary>¿Y si tengo alergias o intolerancias?</summary><p>Cuéntanoslo en el encargo y te diremos qué podemos preparar. En el obrador trabajamos con harina, huevo, leche y frutos secos.</p></details>
+          <details><summary>¿Puedo enviaros una foto de la tarta que quiero?</summary><p>Sí. Descríbela en el formulario y, si quieres, mándanos la foto por Instagram.</p></details>
+          <details><summary>¿Cuánto cuesta una tarta?</summary><p>Depende del tamaño, el sabor y la decoración. Envíanos tu idea y te pasamos el precio antes de confirmar nada.</p></details>
+        </div>
+      </section>
+      <section class="section reveal">
+        <div class="band">
+          <h2 class="band__title">¿Tienes algo que celebrar?</h2>
+          <p class="band__text">Cuéntanos tu idea y te preparamos la tarta a medida</p>
+          <a href="#contacto" class="btn btn--light">Encarga tu tarta</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== UBICACIÓN ===================== -->
+    <div class="page" id="ubicacion">
+      <header class="page-head">
+        <h1 class="h1">Ubicación</h1>
+        <p class="lead" data-shop="address">C. de Leonardo Torres Quevedo, 23-25 · 50010 Zaragoza</p>
+      </header>
+      <div class="section place">
+        <iframe class="place__map" data-shop-src="mapsEmbed" title="Mapa de El Coral"></iframe>
+        <div class="place__info">
+          <h2 class="h3">Horario</h2>
+          <dl class="hours" id="hours"></dl>
+          <a class="btn btn--primary btn--block" data-shop-href="mapsUrl" href="#" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="#inicio" class="footer__logo" aria-label="El Coral, inicio"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+      <div class="footer__col">
+        <p class="footer__label">Visítanos</p>
+        <p data-shop="address">C. de Leonardo Torres Quevedo, 23-25 · 50010 Zaragoza</p>
+        <p class="footer__today" id="footerToday"></p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label">Síguenos</p>
+        <a data-shop-href="instagram" href="#" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>@elcoral.atelier</a>
+      </div>
+    </div>
+    <p class="footer__copy">© El Coral · Pastelería Obrador · Desde 1984</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+    <img id="lightboxImg" alt="">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Cerrar">×</button>
+  </dialog>
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js" integrity="sha384-sr9b4Ux0WhAUGclJ0ym0FSY2zSOMmNSn0bP/SA0e6bNCrpn/5W3QL8mm+LdlQMKw" crossorigin="anonymous"></script>
+  <script src="site-info.js?v=15" defer></script>
+  <script src="main.js?v=15" defer></script>
+</body>
+</html>

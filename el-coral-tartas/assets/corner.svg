@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <defs><g id="a"><g fill="#f0a9b3"><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(0)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(72)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(144)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(216)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(288)"/></g><circle r="5" fill="#d2365b" opacity=".55"/><circle r="2.8" fill="#d4af37"/></g><g id="b"><g fill="#e98a9b"><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(0)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(72)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(144)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(216)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(288)"/></g><circle r="5" fill="#b0335f" opacity=".55"/><circle r="2.8" fill="#d4af37"/></g><g id="c"><g fill="#f6cdd3"><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(0)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(72)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(144)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(216)"/><ellipse cy="-9" rx="6.8" ry="9.4" transform="rotate(288)"/></g><circle r="5" fill="#e98a9b" opacity=".55"/><circle r="2.8" fill="#d4af37"/></g>
+    <ellipse id="bud" rx="4" ry="6" fill="#e98a9b"/></defs>
+  <g fill="none" stroke="#c98a95" stroke-width="2" stroke-linecap="round">
+    <path d="M-4 34 Q70 46 120 22 T214 18"/><path d="M60 38 Q88 60 122 62"/><path d="M-4 58 Q34 84 34 150"/><path d="M28 98 Q52 104 64 122"/><path d="M158 14 Q172 30 178 44"/>
+  </g>
+  <use href="#a" transform="translate(28 30) scale(1.5) rotate(12)"/>
+  <use href="#b" transform="translate(64 40) scale(1.2) rotate(40)"/>
+  <use href="#c" transform="translate(98 24) scale(1.15) rotate(-10)"/>
+  <use href="#a" transform="translate(124 62) scale(1.05) rotate(25)"/>
+  <use href="#b" transform="translate(146 16) rotate(5)"/>
+  <use href="#c" transform="translate(16 72) scale(1.25) rotate(30)"/>
+  <use href="#a" transform="translate(32 108) scale(1.1) rotate(-20)"/>
+  <use href="#b" transform="translate(66 124) scale(.8) rotate(15)"/>
+  <use href="#a" transform="translate(180 46) scale(.75) rotate(50)"/>
+  <use href="#bud" transform="translate(216 18) rotate(80)"/>
+  <use href="#bud" transform="translate(34 154) rotate(5)"/>
+</svg>
