@@ -9,7 +9,7 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
 {
   n: 'Bento Grid',
   p: `Build a bento grid: a 4-column, 2-row CSS grid with 12px gaps where one tile spans 2×2 (analytics with a sparkline), one spans 2 columns, and two are single tiles.
-      Dark tiles (#141418) with 1px borders, 16px radius, content aligned to the bottom; tiles scale to 1.03 on hover with a springy transition.`,
+      Dark tiles (#141418) with 1px borders, 16px radius, content aligned to the bottom; tiles scale to 1.03 on hover over 250ms cubic-bezier(.22,1,.36,1).`,
   h: `<div class="bento">
       <div class="t a"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 50 L20 44 L40 47 L60 32 L80 36 L100 22 L120 28 L140 14 L160 18 L180 6 L200 10" fill="none" stroke="#a78bfa" stroke-width="2.5"/></svg><b>Analytics</b><span>+38% this week</span></div>
       <div class="t b"><b>⚡</b><span>Fast</span></div><div class="t c"><b>12k</b><span>users</span></div>
@@ -17,7 +17,7 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
   c: `&{background:#0a0a0c}
       & .bento{position:absolute;inset:14px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:12px}
       & .t{border-radius:16px;background:#141418;border:1px solid #26262c;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:#fafafa;overflow:hidden;position:relative;
-        transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s}
+        transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s}
       & .t:hover{transform:scale(1.03);border-color:#52525b;z-index:1}
       & .a{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#2e1065,#141418 65%)}
       & .a svg{position:absolute;left:16px;right:16px;top:24px;width:calc(100% - 32px);height:50%}
@@ -36,29 +36,29 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
       & .rw{display:flex;gap:16px}
       & .gc{width:130px;height:180px;border-radius:20px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:2px;transform:rotate(var(--r));
         background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-        box-shadow:0 20px 40px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
-      & .gc:hover{transform:translateY(-10px)}
+        box-shadow:0 20px 40px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+      & .gc:hover{transform:translateY(-4px)}
       & small{font:600 12px var(--f);opacity:.75;text-transform:uppercase;letter-spacing:.06em} & b{font:800 30px var(--f)} & span{font:12px var(--f);opacity:.7;margin-bottom:auto}
       & .gc i{height:7px;border-radius:4px;background:rgba(255,255,255,.3);margin-top:6px} & .gc i+i{width:60%}`,
 },
 {
   n: 'Hover Cards',
-  p: `Make a 3D tilt card: on pointermove compute the pointer position inside the card (0–1) and set transform: rotateX((y-.5)*-18deg) rotateY((x-.5)*18deg) with perspective,
+  p: `Make a 3D tilt card: on pointermove compute the pointer position inside the card (0–1) and set transform: rotateX((y-.5)*-16deg) rotateY((x-.5)*16deg) (max 8deg) with perspective,
       move a radial white glare to the pointer, and lift the text layer with translateZ(40px) (transform-style: preserve-3d). Ease back to flat on leave.`,
   h: `<div class="center" style="perspective:800px"><div class="tc"><div class="glare"></div><div class="in"><b>Tilt me</b><span>3D hover card with glare</span></div></div></div>`,
   c: `&{background:#0c0c0f}
       & .tc{position:relative;width:250px;height:170px;border-radius:20px;background:linear-gradient(135deg,#4f46e5,#9333ea 50%,#db2777);transform-style:preserve-3d;
-        transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 25px 50px -15px rgba(147,51,234,.6)}
-      & .tc.act{transition:transform .08s linear}
+        transition:transform .5s cubic-bezier(.22,1,.36,1);box-shadow:0 25px 50px -15px rgba(147,51,234,.6)}
+      & .tc.act{transition:transform .1s linear}
       & .in{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;transform:translateZ(40px)}
       & b{font:800 24px var(--f)} & span{font:14px var(--f);opacity:.85}
-      & .glare{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.45),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+      & .glare{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.45),transparent 55%);opacity:0;transition:opacity .25s;pointer-events:none}
       & .tc:hover .glare{opacity:1}`,
   js(b, a) {
     const c = a.$('.tc');
     a.on(c, 'pointermove', e => {
       const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.classList.add('act'); c.style.transform = `rotateX(${(y - .5) * -18}deg) rotateY(${(x - .5) * 18}deg)`;
+      c.classList.add('act'); c.style.transform = `rotateX(${(y - .5) * -16}deg) rotateY(${(x - .5) * 16}deg)`;
       c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%');
     });
     a.on(c, 'pointerleave', () => { c.classList.remove('act'); c.style.transform = ''; });
@@ -66,15 +66,15 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
 },
 {
   n: '3D Flip Cards',
-  p: `Build flip cards with a front and back face: the inner element has transform-style: preserve-3d and a 0.7s transition; both faces use backface-visibility: hidden
+  p: `Build flip cards with a front and back face: the inner element has transform-style: preserve-3d and a 0.6s cubic-bezier(.65,0,.35,1) transition and perspective 1000px; both faces use backface-visibility: hidden
       and the back starts rotated 180deg. One card flips horizontally on hover (rotateY), the other flips vertically on click (rotateX).`,
   h: `<div class="center"><div class="r">
       <div class="fc h"><div class="fi"><div class="f">Hover me<small>flips sideways</small></div><div class="k">Here is the back side with more details.</div></div></div>
       <div class="fc v"><div class="fi"><div class="f">Click me<small>flips up</small></div><div class="k">Click again to flip it back.</div></div></div></div></div>`,
   c: `&{background:#0c0c0f}
       & .r{display:flex;gap:24px}
-      & .fc{width:160px;height:200px;perspective:900px;cursor:pointer}
-      & .fi{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+      & .fc{width:160px;height:200px;perspective:1000px;cursor:pointer}
+      & .fi{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.65,0,.35,1);transform-style:preserve-3d}
       & .h:hover .fi{transform:rotateY(180deg)} & .v.on .fi{transform:rotateX(180deg)}
       & .f,& .k{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 18px var(--f);color:#fff;text-align:center;padding:16px}
       & .f{background:linear-gradient(135deg,#0ea5e9,#6366f1)} & .v .f{background:linear-gradient(135deg,#f97316,#db2777)}
@@ -92,7 +92,7 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
       <div class="fl c3" style="--r:-2deg;--d:10"><div class="av"></div><div><b>Ana López</b><small>joined your team</small></div></div>`,
   c: `&{background:radial-gradient(circle at 50% 40%,#1e1b4b,#09090b 70%)}
       & .fl{position:absolute;display:flex;gap:10px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(24,24,27,.9);border:1px solid #2e2e35;box-shadow:0 20px 40px rgba(0,0,0,.45);color:#fafafa;
-        animation:flt 6s ease-in-out infinite;translate:calc(var(--mx,0) * var(--d) * 1px) calc(var(--my,0) * var(--d) * 1px);transition:translate .3s ease-out}
+        animation:flt 6s ease-in-out infinite;translate:calc(var(--mx,0) * var(--d) * 1px) calc(var(--my,0) * var(--d) * 1px);transition:translate .3s cubic-bezier(.22,1,.36,1)}
       & .c1{left:8%;top:16%} & .c2{right:9%;top:30%;flex-direction:column;align-items:flex-start;gap:0;animation-delay:-2s;animation-duration:7s} & .c3{left:22%;bottom:12%;animation-delay:-4s;animation-duration:5.5s}
       & b{display:block;font:700 14px var(--f)} & small{display:block;font:12px var(--f);color:#a1a1aa}
       & .big{font-size:26px;margin:2px 0} & .up{color:#4ade80}
@@ -110,7 +110,7 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
       12px radius and margin-bottom 12px. On hover, an image zooms slightly and brightens. Lazy-load the images.`,
   h: `<div class="sc"><div class="ms">${[180, 120, 220, 150, 200, 130, 170, 240, 140, 190, 160, 210].map((h, i) => `<img loading="lazy" src="${IMG('mas' + i, 300, h * 2)}" style="height:${h}px" alt="">`).join('')}</div></div>`,
   c: `& .ms{columns:3 140px;column-gap:12px;padding:12px}
-      & .ms img{width:100%;display:block;margin-bottom:12px;border-radius:12px;break-inside:avoid;object-fit:cover;background:#18181b;transition:transform .4s cubic-bezier(.2,.8,.2,1),filter .4s}
+      & .ms img{width:100%;display:block;margin-bottom:12px;border-radius:12px;break-inside:avoid;object-fit:cover;background:#18181b;transition:transform .25s cubic-bezier(.22,1,.36,1),filter .25s}
       & .ms img:hover{transform:scale(1.03);filter:brightness(1.12)}`,
 },
 {
@@ -124,7 +124,7 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
       & .tk::-webkit-scrollbar{display:none}
       & .cd{flex:none;width:180px;height:230px;border-radius:18px;scroll-snap-align:center;background-size:cover;background-position:center;transform:scale(var(--s,.85));opacity:var(--o,.5);
         display:flex;align-items:flex-end;padding:14px;color:#fff;font:700 17px var(--f)}
-      & .nv{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#000;font-size:22px;line-height:1;z-index:2;transition:transform .15s}
+      & .nv{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#000;font-size:22px;line-height:1;z-index:2;transition:transform .1s}
       & .nv:active{transform:scale(.9)} & .p{left:12px} & .n{right:12px}`,
   js(b, a) {
     const tk = a.$('.tk'), cds = a.$$('.cd');
@@ -142,7 +142,7 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
   c: `&{background:#0c0c0f}
       & .deck{position:relative;width:140px;height:190px}
       & .oc{position:absolute;inset:0;border-radius:16px;background-size:cover;background-position:center;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;align-items:flex-end;padding:12px;color:#fff;font:700 15px var(--f);
-        transition:transform .55s cubic-bezier(.34,1.4,.64,1),translate .3s cubic-bezier(.2,.8,.2,1)}
+        transition:transform .4s cubic-bezier(.34,1.56,.64,1),translate .3s cubic-bezier(.22,1,.36,1)}
       & .oc:nth-child(1){transform:rotate(-6deg)} & .oc:nth-child(2){transform:rotate(-2deg)} & .oc:nth-child(3){transform:rotate(3deg)} & .oc:nth-child(4){transform:rotate(7deg)}
       & .deck:hover .oc:nth-child(1){transform:translateX(-225px) rotate(-10deg)} & .deck:hover .oc:nth-child(2){transform:translateX(-75px) rotate(-3deg)}
       & .deck:hover .oc:nth-child(3){transform:translateX(75px) rotate(3deg)} & .deck:hover .oc:nth-child(4){transform:translateX(225px) rotate(10deg)}
@@ -167,15 +167,15 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
 },
 {
   n: 'Expandable Cards',
-  p: `Make an expanding image gallery: 5 panels side by side with display: flex; the active panel gets flex: 5 and the rest flex: 1 (0.6s cubic-bezier(.7,0,.2,1)).
+  p: `Make an expanding image gallery: 5 panels side by side with display: flex; the active panel gets flex: 5 and the rest flex: 1 (0.45s cubic-bezier(.65,0,.35,1)).
       Hover or click a panel to activate it; its title fades up over a dark bottom gradient once it is open.`,
   h: `<div class="ex">${['Mountains', 'Lakes', 'Cities', 'Coast', 'Desert'].map((t, i) => `<div class="pa${i === 0 ? ' on' : ''}" style="background-image:url(${IMG('exp' + i, 600, 500)})"><b>${t}</b></div>`).join('')}</div>`,
   c: `&{background:#0c0c0f}
       & .ex{position:absolute;inset:16px;display:flex;gap:10px}
-      & .pa{flex:1;border-radius:18px;background-size:cover;background-position:center;position:relative;overflow:hidden;cursor:pointer;transition:flex .6s cubic-bezier(.7,0,.2,1)}
+      & .pa{flex:1;border-radius:18px;background-size:cover;background-position:center;position:relative;overflow:hidden;cursor:pointer;transition:flex .45s cubic-bezier(.65,0,.35,1)}
       & .pa.on{flex:5}
       & .pa::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.7))}
-      & .pa b{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff;font:700 19px var(--f);opacity:0;transform:translateY(10px);transition:.4s .15s;white-space:nowrap}
+      & .pa b{position:absolute;left:16px;bottom:14px;z-index:1;color:#fff;font:700 19px var(--f);opacity:0;transform:translateY(10px);transition:.25s .15s cubic-bezier(.22,1,.36,1);white-space:nowrap}
       & .pa.on b{opacity:1;transform:none}`,
   js(b, a) { const ps = a.$$('.pa'); ps.forEach(p => { const on = () => ps.forEach(x => x.classList.toggle('on', x === p)); a.on(p, 'pointerenter', on); a.on(p, 'click', on); }); },
 },
@@ -205,7 +205,7 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
   h: `<div class="im"><div class="shp" style="background-image:url(${IMG('mask', 400, 400)})"></div><div class="txt" style="background-image:url(${IMG('masktext', 900, 400)})">MASK</div></div><div class="hint">click the image to change shape</div>`,
   c: `&{background:#0c0c0f}
       & .im{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:28px}
-      & .shp{width:170px;height:170px;flex:none;background-size:cover;background-position:center;cursor:pointer;transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+      & .shp{width:170px;height:170px;flex:none;background-size:cover;background-position:center;cursor:pointer;transition:clip-path .6s cubic-bezier(.65,0,.35,1)}
       & .txt{font:900 86px/1 var(--f);letter-spacing:-.04em;background-size:200% auto;background-position:0 50%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan67 10s ease-in-out infinite alternate}
       @keyframes pan67{to{background-position:100% 50%}}`,
   js(b, a) { const s = a.$('.shp'); let i = 0; s.style.clipPath = MASK_SHAPES[0]; a.on(s, 'click', () => (s.style.clipPath = MASK_SHAPES[i = (i + 1) % MASK_SHAPES.length])); },
@@ -213,10 +213,10 @@ section('cards', 'Cards, Containers & Layouts', 'Cards & Layouts', [
 {
   n: 'Split-Screen Layout',
   p: `Build a split-screen hero: two halves side by side (display: flex), left a full-cover photo with white text, right a light panel with a headline and text.
-      Hovering a half makes it grow (flex 1 → 1.8, 0.6s cubic-bezier(.7,0,.2,1)) while the other shrinks.`,
+      Hovering a half makes it grow (flex 1 → 1.8, 0.45s cubic-bezier(.65,0,.35,1)) while the other shrinks.`,
   h: `<div class="ss"><div class="h l"><h4>Explore</h4><p>Photos, places and stories from the road.</p></div><div class="h r"><h4>Create</h4><p>Tools that help you make something of your own.</p></div></div>`,
   c: `& .ss{position:absolute;inset:0;display:flex}
-      & .h{flex:1;transition:flex .6s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;justify-content:center;padding:28px;overflow:hidden;min-width:0}
+      & .h{flex:1;transition:flex .45s cubic-bezier(.65,0,.35,1);display:flex;flex-direction:column;justify-content:center;padding:28px;overflow:hidden;min-width:0}
       & .h:hover{flex:1.8}
       & .l{background:linear-gradient(transparent 40%,rgba(0,0,0,.6)),url(${IMG('split', 700, 600)}) center/cover;color:#fff;justify-content:flex-end}
       & .r{background:#fafaf9;color:#0c0a09}

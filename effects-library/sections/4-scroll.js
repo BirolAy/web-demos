@@ -10,29 +10,29 @@ const ARTICLE = [
 section('scroll', 'Scroll Effects & Animations', 'Scroll', [
 {
   n: 'Scroll Reveal',
-  p: `Reveal elements as they scroll into view using IntersectionObserver (threshold .25): each element starts hidden with a variant set by a data attribute —
-      fade, slide up 40px, slide from left/right 60px, scale from .85, or blur 12px — and transitions to normal over 0.7s cubic-bezier(.2,.8,.2,1) when visible.
+  p: `Reveal elements as they scroll into view using IntersectionObserver (threshold .15): each element starts hidden with a variant set by a data attribute —
+      fade, slide up 24px, slide from left/right 24px, scale from .85, or blur 12px — and transitions to normal over 0.6s cubic-bezier(.22,1,.36,1) when visible.
       Remove the class when it leaves so it replays.`,
   h: `<div class="sc"><div class="pad"><p class="lead">Scroll down inside ↓</p>
       ${[['fade', 'Fade in'], ['up', 'Slide up'], ['left', 'Slide from left'], ['right', 'Slide from right'], ['scale', 'Scale in'], ['blur', 'Blur in']].map(([r, t]) => `<div class="it" data-r="${r}">${t}</div>`).join('')}</div></div>`,
   c: `& .pad{padding:20px 30px 120px;display:flex;flex-direction:column;gap:60px}
       & .lead{height:200px;margin:0;display:grid;place-items:center;color:#71717a;font:500 15px var(--f)}
       & .it{padding:26px;border-radius:16px;background:#18181b;border:1px solid #27272a;font:600 20px var(--f);color:#fafafa;opacity:0;
-        transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),filter .7s}
-      & [data-r=up]{transform:translateY(40px)} & [data-r=left]{transform:translateX(-60px)} & [data-r=right]{transform:translateX(60px)}
+        transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1),filter .6s}
+      & [data-r=up]{transform:translateY(24px)} & [data-r=left]{transform:translateX(-24px)} & [data-r=right]{transform:translateX(24px)}
       & [data-r=scale]{transform:scale(.85)} & [data-r=blur]{filter:blur(12px)}
       & .it.in{opacity:1;transform:none;filter:none}`,
-  js(b, a) { const io = a.io(a.$('.sc'), (el, on) => el.classList.toggle('in', on), { threshold: .25 }); a.$$('.it').forEach(e => io.observe(e)); },
+  js(b, a) { const io = a.io(a.$('.sc'), (el, on) => el.classList.toggle('in', on), { threshold: .15 }); a.$$('.it').forEach(e => io.observe(e)); },
 },
 {
   n: 'Stagger Animation',
-  p: `Animate a grid of 24 tiles in one after another: each tile starts at opacity 0, translateY(16px) scale(.6) and springs in (0.5s cubic-bezier(.34,1.56,.64,1)).
-      Set a --i variable per tile (row + column, so it ripples diagonally) and use animation-delay: calc(var(--i) * 35ms). Trigger it when the grid enters the viewport.`,
+  p: `Animate a grid of 24 tiles in one after another: each tile starts at opacity 0, translateY(16px) scale(.6) and springs in (0.4s cubic-bezier(.34,1.56,.64,1)).
+      Set a --i variable per tile (row + column, so it ripples diagonally) and use animation-delay: calc(min(var(--i), 6) * 80ms) (stagger capped at 6 steps). Trigger it when the grid enters the viewport.`,
   h: `<div class="center"><div class="grid">${'<i></i>'.repeat(24)}</div></div>`,
   c: `&{background:#0c0c0f}
       & .grid{display:grid;grid-template-columns:repeat(8,38px);gap:10px}
       & i{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#ec4899);opacity:0;transform:translateY(16px) scale(.6)}
-      & .go i{animation:stg .5s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:calc(var(--i) * 45ms)}
+      & .go i{animation:stg .4s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:calc(min(var(--i), 6) * 80ms)}
       @keyframes stg{to{opacity:1;transform:none}}`,
   js(b, a) { const g = a.$('.grid'); a.$$('i').forEach((t, k) => t.style.setProperty('--i', (k % 8) + Math.floor(k / 8))); a.onView(() => g.classList.add('go')); },
 },
@@ -106,7 +106,7 @@ section('scroll', 'Scroll Effects & Animations', 'Scroll', [
       & .stk{position:sticky;top:0;height:298px;display:flex;align-items:center;justify-content:center;gap:50px}
       & .shape{width:110px;height:110px;background:hsl(var(--h,260) 80% 60%);border-radius:var(--br,12%);transform:rotate(var(--rot,0deg)) scale(var(--s,1));box-shadow:0 20px 50px -10px hsl(var(--h,260) 80% 50% / .6)}
       & .steps{position:relative;width:170px;height:40px}
-      & .st{position:absolute;inset:0;font:700 24px var(--f);color:#fafafa;opacity:0;transform:translateY(20px);transition:.4s cubic-bezier(.2,.8,.2,1)}
+      & .st{position:absolute;inset:0;font:700 24px var(--f);color:#fafafa;opacity:0;transform:translateY(20px);transition:.4s cubic-bezier(.22,1,.36,1)}
       & .st.on{opacity:1;transform:none}
       & .pb{position:absolute;left:30px;right:30px;bottom:44px;height:3px;background:#27272a;border-radius:3px}
       & .pb i{display:block;height:100%;background:#fafafa;width:var(--p,0%);border-radius:3px}`,
@@ -139,7 +139,7 @@ section('scroll', 'Scroll Effects & Animations', 'Scroll', [
 {
   n: 'Text Mask Reveal',
   p: `Reveal headlines line by line: wrap each line in a span with overflow: hidden, and put the text in an inner span starting at translateY(105%).
-      When the headline enters the viewport (IntersectionObserver), slide each inner span to 0 with 0.9s cubic-bezier(.7,0,.2,1) and an 80ms stagger per line.`,
+      When the headline enters the viewport (IntersectionObserver), slide each inner span to 0 with 0.8s cubic-bezier(.22,1,.36,1) and a 120ms stagger per line.`,
   h: `<div class="sc"><div class="pad"><p class="lead">Scroll down inside ↓</p>
       <h4 class="mk"><span><span>Every line</span></span><span><span>rises from</span></span><span><span>behind a mask.</span></span></h4>
       <h4 class="mk"><span><span>Clean.</span></span><span><span>Calm.</span></span><span><span>Clever.</span></span></h4></div></div>`,
@@ -147,10 +147,10 @@ section('scroll', 'Scroll Effects & Animations', 'Scroll', [
       & .lead{height:220px;display:grid;place-items:center;color:#71717a;margin:0;font:500 15px var(--f)}
       & .mk{margin:0 0 160px;font:800 42px/1.05 var(--f);color:#fafafa;letter-spacing:-.03em}
       & .mk>span{display:block;overflow:hidden;padding-bottom:4px}
-      & .mk>span>span{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+      & .mk>span>span{display:block;transform:translateY(105%);transition:transform .8s cubic-bezier(.22,1,.36,1)}
       & .mk.in>span>span{transform:none}
-      & .mk>span:nth-child(2)>span{transition-delay:.08s} & .mk>span:nth-child(3)>span{transition-delay:.16s}`,
-  js(b, a) { const io = a.io(a.$('.sc'), (el, on) => el.classList.toggle('in', on), { threshold: .4 }); a.$$('.mk').forEach(e => io.observe(e)); },
+      & .mk>span:nth-child(2)>span{transition-delay:.12s} & .mk>span:nth-child(3)>span{transition-delay:.24s}`,
+  js(b, a) { const io = a.io(a.$('.sc'), (el, on) => el.classList.toggle('in', on), { threshold: .15 }); a.$$('.mk').forEach(e => io.observe(e)); },
 },
 {
   n: 'Kinetic Typography',
@@ -181,7 +181,7 @@ section('scroll', 'Scroll Effects & Animations', 'Scroll', [
   c: `& .tall{height:1000px}
       & .stk{position:sticky;top:0;height:298px;display:grid;place-items:center;padding:0 36px}
       & .ww{font:700 26px/1.35 var(--f);letter-spacing:-.01em;margin:0;color:#fafafa}
-      & .ww span{opacity:.15;transition:opacity .2s} & .ww span.on{opacity:1}`,
+      & .ww span{opacity:.15;transition:opacity .15s} & .ww span.on{opacity:1}`,
   js(b, a) {
     const p = a.$('.ww'), txt = 'Good design is invisible until it is missing. Every word here lights up as you scroll, one at a time, like someone reading along with you.';
     p.innerHTML = txt.split(' ').map(w => `<span>${w}</span> `).join('');
@@ -192,7 +192,7 @@ section('scroll', 'Scroll Effects & Animations', 'Scroll', [
 {
   n: 'Number Count-Up',
   p: `Animate statistics counting up from 0 when they scroll into view: each number has data-to (target), optional decimals and suffix. Use requestAnimationFrame
-      over 1.6s with an ease-out-expo curve, format with toLocaleString, and tabular-nums so the width does not jump.`,
+      over 1.5s with an ease-out-cubic curve, format with toLocaleString, and tabular-nums so the width does not jump.`,
   h: `<div class="center"><div class="stats">
       <div><b data-to="12500" data-suf="+">0</b><span>Happy clients</span></div>
       <div><b data-to="98" data-suf="%">0</b><span>Satisfaction</span></div>
@@ -206,13 +206,13 @@ section('scroll', 'Scroll Effects & Animations', 'Scroll', [
     const draw = k => els.forEach(e => { const d = +(e.dataset.dec || 0); e.textContent = (e.dataset.to * k).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) + (e.dataset.suf || ''); });
     draw(0);
     a.onView(() => { t0 = performance.now(); });
-    a.raf(() => { if (t0 === null) return; const k = Math.min(1, (performance.now() - t0) / 1600); draw(k === 1 ? 1 : 1 - Math.pow(2, -10 * k)); });
+    a.raf(() => { if (t0 === null) return; const k = Math.min(1, (performance.now() - t0) / 1500); draw(k === 1 ? 1 : 1 - Math.pow(1 - k, 3)); });
   },
 },
 {
   n: 'Infinite Marquee',
   p: `Create an infinite scrolling marquee: duplicate the list of items once inside a track with width: max-content, animate translateX(0 → -50%) linearly
-      so it loops seamlessly. Two rows going opposite directions at different speeds, pause on hover, and fade the left/right edges with a gradient mask.`,
+      so it loops seamlessly. Two rows going opposite directions, both at 40px per second (duration = half the track width ÷ 40), pause on hover, and fade the left/right edges with a gradient mask.`,
   h: `<div class="mq">${[0, 1].map(r => `<div class="ln${r ? ' rev' : ''}"><div class="trk">${[0, 1].map(() => (r ? ['Figma', 'Webflow', 'Framer', 'Three.js', 'GSAP', 'Lenis', 'Vite'] : ['Design', 'Motion', 'Branding', 'Websites', 'Prototypes', 'UI kits', 'Icons']).map(w => `<span>${w}</span>`).join('')).join('')}</div></div>`).join('')}</div>`,
   c: `&{background:#0a0a0c}
       & .mq{display:flex;flex-direction:column;justify-content:center;gap:18px;height:100%;
@@ -223,20 +223,21 @@ section('scroll', 'Scroll Effects & Animations', 'Scroll', [
       & .ln:hover .trk{animation-play-state:paused}
       & .trk span{margin-right:14px;padding:12px 22px;border-radius:999px;border:1px solid #27272a;background:#141418;color:#d4d4d8;font:600 15px var(--f);white-space:nowrap}
       @keyframes mq1{to{transform:translateX(-50%)}}`,
+  js(b, a) { a.$$('.trk').forEach(t => { t.style.animationDuration = (t.scrollWidth / 2 / 40) + 's'; }); },
 },
 {
   n: 'Page Transition',
-  p: `Make page transitions for a small site: clicking a nav link slides a full-screen panel up to cover the page (450ms, cubic-bezier(.7,0,.3,1)), swaps the content
-      and background color while hidden, then slides the panel away upward; the new heading and text fade-slide in. Use the Web Animations API and block clicks while animating.`,
+  p: `Make page transitions for a small site: clicking a nav link slides a full-screen panel up to cover the page (200ms, cubic-bezier(.3,0,.8,.15)), swaps the content
+      and background color while hidden, then slides the panel away upward (350ms, cubic-bezier(.22,1,.36,1)); the new heading and text fade-slide in. Use the Web Animations API and block clicks while animating.`,
   h: `<div class="pt"><nav><button data-p="0" class="on">Home</button><button data-p="1">Work</button><button data-p="2">Contact</button></nav><div class="pg"><h4></h4><p></p></div><div class="wipe"></div></div>`,
   c: `& .pt{position:absolute;inset:0;background:var(--bg2,#0f172a)}
       & nav{display:flex;gap:6px;padding:14px 18px;position:relative;z-index:3}
-      & nav button{border:0;background:none;color:rgba(255,255,255,.65);font:600 14px var(--f);padding:8px 12px;border-radius:8px;transition:background .2s,color .2s}
+      & nav button{border:0;background:none;color:rgba(255,255,255,.65);font:600 14px var(--f);padding:8px 12px;border-radius:8px;transition:background .15s,color .15s}
       & nav button.on{color:#fff;background:rgba(255,255,255,.14)}
       & .pg{padding:34px 30px;color:#fff}
       & .pg h4{font:800 46px var(--f);margin:0 0 8px;letter-spacing:-.03em}
       & .pg p{margin:0;color:rgba(255,255,255,.75);font:15px var(--f);max-width:360px}
-      & .pg.enter h4,& .pg.enter p{animation:pin1 .6s cubic-bezier(.2,.8,.2,1) both}
+      & .pg.enter h4,& .pg.enter p{animation:pin1 .35s cubic-bezier(.22,1,.36,1) both}
       & .pg.enter p{animation-delay:.08s}
       & .wipe{position:absolute;inset:0;background:#fafafa;transform:translateY(100%);z-index:5;pointer-events:none}
       @keyframes pin1{from{opacity:0;transform:translateY(24px)}}`,
@@ -249,12 +250,12 @@ section('scroll', 'Scroll Effects & Animations', 'Scroll', [
       pg.classList.remove('enter'); void pg.offsetWidth; pg.classList.add('enter');
     };
     show(0);
-    const ease = { duration: 450, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' };
+    const cover = { duration: 200, easing: 'cubic-bezier(.3,0,.8,.15)', fill: 'forwards' }, reveal = { duration: 350, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' };
     btns.forEach((x, i) => a.on(x, 'click', async () => {
       if (busy || x.classList.contains('on')) return; busy = true;
-      await wipe.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], ease).finished;
+      await wipe.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], cover).finished;
       if (!a.alive()) return; show(i);
-      await wipe.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], ease).finished;
+      await wipe.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], reveal).finished;
       busy = false;
     }));
   },
@@ -268,7 +269,7 @@ section('scroll', 'Scroll Effects & Animations', 'Scroll', [
   c: `& .vp{position:absolute;inset:0;overflow:hidden}
       & .ct{padding:20px 30px;will-change:transform}
       & .ct div{height:90px;margin-bottom:14px;border-radius:14px;display:flex;align-items:center;padding:0 22px;font:700 20px var(--f);color:#fff}
-      & .tg{position:absolute;top:12px;right:12px;z-index:3;padding:8px 14px;border-radius:999px;border:1px solid #3f3f46;background:rgba(24,24,27,.85);color:#fafafa;font:600 13px var(--f);transition:transform .15s}
+      & .tg{position:absolute;top:12px;right:12px;z-index:3;padding:8px 14px;border-radius:999px;border:1px solid #3f3f46;background:rgba(24,24,27,.85);color:#fafafa;font:600 13px var(--f);transition:transform .1s}
       & .tg:active{transform:scale(.95)}`,
   js(b, a) {
     const vp = a.$('.vp'), ct = a.$('.ct'), tg = a.$('.tg'); let cur = 0, tgt = 0, smooth = true;

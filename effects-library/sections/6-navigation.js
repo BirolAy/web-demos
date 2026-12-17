@@ -26,7 +26,7 @@ section('navigation', 'Navigation & Menus', 'Navigation', [
 {
   n: 'Mega Menu',
   p: `Build a mega menu: hovering "Products" in the navbar opens a wide panel under the nav with columns of grouped links and a highlighted feature card.
-      It fades and slides in (opacity + translateY, 0.22s), stays open while hovering the panel (add an invisible bridge over the gap) and also opens on keyboard focus (:focus-within).`,
+      It fades and slides in (opacity + translateY, 0.2s), stays open while hovering the panel (add an invisible bridge over the gap) and also opens on keyboard focus (:focus-within).`,
   h: `<nav class="nb"><b>Brand</b><div class="it has"><button>Products ▾</button><div class="mega">
       <div><h5>Build</h5><a>Websites</a><a>Online stores</a><a>Mobile apps</a></div><div><h5>Grow</h5><a>Analytics</a><a>SEO tools</a><a>Email</a></div>
       <div class="feat"><b>New: AI Studio</b><span>Design faster with prompts →</span></div></div></div><div class="it"><button>Pricing</button></div><div class="it"><button>About</button></div></nav>
@@ -37,7 +37,7 @@ section('navigation', 'Navigation & Menus', 'Navigation', [
       & .it>button{border:0;background:none;color:#d4d4d8;font:500 14px var(--f);padding:8px 12px;border-radius:8px}
       & .it>button:hover,& .has:hover>button{background:#1f1f23;color:#fff}
       & .mega{position:absolute;left:12px;right:12px;top:calc(100% + 6px);display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:16px;padding:18px;border-radius:16px;background:#18181b;border:1px solid #27272a;
-        box-shadow:0 30px 60px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.22s cubic-bezier(.2,.8,.2,1)}
+        box-shadow:0 30px 60px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.2s cubic-bezier(.22,1,.36,1)}
       & .mega::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
       & .has:hover .mega,& .has:focus-within .mega{opacity:1;transform:none;pointer-events:auto}
       & h5{margin:0 0 8px;font:600 11px var(--f);letter-spacing:.08em;text-transform:uppercase;color:#71717a}
@@ -49,34 +49,34 @@ section('navigation', 'Navigation & Menus', 'Navigation', [
 {
   n: 'Fullscreen Navigation',
   p: `Make a fullscreen menu: a round hamburger button morphs into an ×, and a black overlay expands from the button as a growing clip-path circle
-      (0.7s cubic-bezier(.7,0,.2,1)). Big menu links slide up from behind masks one after another (staggered delays) and turn purple on hover.`,
+      (0.4s cubic-bezier(.22,1,.36,1)). Big menu links slide up from behind masks one after another (staggered delays) and turn purple on hover.`,
   h: `<div class="pg"><b>Studio</b><button class="hb" aria-label="Menu"><i></i><i></i></button></div>
       <div class="ov"><ul>${['Home', 'Projects', 'Studio', 'Contact'].map(t => `<li><a>${t}</a></li>`).join('')}</ul></div>`,
   c: `& .pg{position:absolute;inset:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start;color:#fff;font:700 16px var(--f);background:linear-gradient(rgba(0,0,0,.3),transparent 40%),url(${IMG('fsnav', 900, 500)}) center/cover}
-      & .hb{position:relative;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:#fff;transition:transform .15s}
+      & .hb{position:relative;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:#fff;transition:transform .1s}
       & .hb:active{transform:scale(.92)}
-      & .hb i{position:absolute;left:13px;right:13px;height:2px;background:#000;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+      & .hb i{position:absolute;left:13px;right:13px;height:2px;background:#000;transition:transform .3s cubic-bezier(.65,0,.35,1)}
       & .hb i:first-child{top:18px} & .hb i:last-child{top:24px}
       &.open .hb i:first-child{transform:translateY(3px) rotate(45deg)} &.open .hb i:last-child{transform:translateY(-3px) rotate(-45deg)}
-      & .ov{position:absolute;inset:0;z-index:5;background:#0a0a0a;clip-path:circle(0 at calc(100% - 42px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1);display:flex;align-items:center;padding-left:40px}
+      & .ov{position:absolute;inset:0;z-index:5;background:#0a0a0a;clip-path:circle(0 at calc(100% - 42px) 40px);transition:clip-path .4s cubic-bezier(.22,1,.36,1);display:flex;align-items:center;padding-left:40px}
       &.open .ov{clip-path:circle(150% at calc(100% - 42px) 40px)}
       & ul{list-style:none;margin:0;padding:0} & li{overflow:hidden}
-      & li a{display:block;font:800 38px/1.15 var(--f);color:#fafafa;letter-spacing:-.03em;transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1),color .2s;cursor:pointer}
+      & li a{display:block;font:800 38px/1.15 var(--f);color:#fafafa;letter-spacing:-.03em;transform:translateY(100%);transition:transform .4s cubic-bezier(.22,1,.36,1),color .15s;cursor:pointer}
       &.open li a{transform:none} & li a:hover{color:#a78bfa}
-      &.open li:nth-child(1) a{transition-delay:.25s} &.open li:nth-child(2) a{transition-delay:.3s} &.open li:nth-child(3) a{transition-delay:.35s} &.open li:nth-child(4) a{transition-delay:.4s}`,
+      &.open li:nth-child(1) a{transition-delay:.2s} &.open li:nth-child(2) a{transition-delay:.28s} &.open li:nth-child(3) a{transition-delay:.36s} &.open li:nth-child(4) a{transition-delay:.44s}`,
   js(b, a) { a.on(a.$('.hb'), 'click', () => b.classList.toggle('open')); },
 },
 {
   n: 'Hamburger Morph',
-  p: `Create three hamburger icons from three 2.5px bars that morph on click with a bouncy cubic-bezier(.68,-.6,.32,1.6): (1) into an ×
+  p: `Create three hamburger icons from three 2.5px bars that morph on click with cubic-bezier(.65,0,.35,1) over 300ms: (1) into an ×
       (top/bottom bars move to the middle and rotate ±45deg, middle fades), (2) into a back arrow ←, (3) into a +. Toggle a class on click.`,
   h: `<div class="center"><div class="hs"><button class="hm x" aria-label="Menu to close"><i></i><i></i><i></i></button><button class="hm ar" aria-label="Menu to arrow"><i></i><i></i><i></i></button>
       <button class="hm pl" aria-label="Menu to plus"><i></i><i></i><i></i></button></div></div><div class="hint">click each icon</div>`,
   c: `&{background:#0c0c0f}
       & .hs{display:flex;gap:26px}
-      & .hm{position:relative;width:64px;height:64px;border-radius:18px;border:1px solid #27272a;background:#141418;transition:transform .15s}
+      & .hm{position:relative;width:64px;height:64px;border-radius:18px;border:1px solid #27272a;background:#141418;transition:transform .1s}
       & .hm:active{transform:scale(.92)}
-      & .hm i{position:absolute;left:20px;width:24px;height:2.5px;border-radius:2px;background:#fafafa;transition:transform .45s cubic-bezier(.68,-.6,.32,1.6),opacity .2s}
+      & .hm i{position:absolute;left:20px;width:24px;height:2.5px;border-radius:2px;background:#fafafa;transition:transform .3s cubic-bezier(.65,0,.35,1),opacity .15s}
       & .hm i:nth-child(1){top:23px} & .hm i:nth-child(2){top:30.5px} & .hm i:nth-child(3){top:38px}
       & .x.on i:nth-child(1){transform:translateY(7.5px) rotate(45deg)} & .x.on i:nth-child(2){opacity:0;transform:scaleX(0)} & .x.on i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
       & .ar i{transform-origin:left center}
@@ -86,17 +86,17 @@ section('navigation', 'Navigation & Menus', 'Navigation', [
 },
 {
   n: 'Dropdown Menu',
-  p: `Build an accessible dropdown: a trigger button with aria-expanded that opens a menu (scale .95 → 1 and fade from the top, 0.18s). Items have icons;
+  p: `Build an accessible dropdown: a trigger button with aria-expanded that opens a menu (scale .95 → 1 and fade from the top, 0.2s, closing in 0.15s). Items have icons;
       the last one is a red "Delete". Arrow keys move focus between items, Escape closes and returns focus to the button, clicking outside closes it.`,
   h: `<div class="dw"><div class="dd"><button class="tr" aria-haspopup="menu" aria-expanded="false">Options <span>▾</span></button>
       <div class="mn" role="menu"><button role="menuitem">✎ Edit</button><button role="menuitem">⧉ Duplicate</button><button role="menuitem">⇪ Share</button><hr><button role="menuitem" class="del">🗑 Delete</button></div></div></div>`,
   c: `&{background:#0c0c0f}
       & .dw{position:absolute;inset:0;display:flex;justify-content:center;padding-top:50px}
       & .dd{position:relative;height:max-content}
-      & .tr{display:flex;gap:8px;align-items:center;padding:11px 16px;border-radius:10px;border:1px solid #2e2e35;background:#18181b;color:#fafafa;font:600 14px var(--f);transition:background .2s}
+      & .tr{display:flex;gap:8px;align-items:center;padding:11px 16px;border-radius:10px;border:1px solid #2e2e35;background:#18181b;color:#fafafa;font:600 14px var(--f);transition:background .15s}
       & .tr:hover{background:#202024} & .tr span{transition:transform .2s} & .dd.open .tr span{transform:rotate(180deg)}
       & .mn{position:absolute;top:calc(100% + 8px);left:0;min-width:180px;padding:6px;border-radius:12px;background:#18181b;border:1px solid #27272a;box-shadow:0 20px 40px rgba(0,0,0,.5);
-        opacity:0;transform:scale(.95) translateY(-4px);transform-origin:top left;pointer-events:none;transition:.18s cubic-bezier(.2,.8,.2,1)}
+        opacity:0;transform:scale(.95) translateY(-4px);transform-origin:top left;pointer-events:none;transition:.2s cubic-bezier(.22,1,.36,1)}
       & .dd.open .mn{opacity:1;transform:none;pointer-events:auto}
       & .mn button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:8px;background:none;color:#e4e4e7;font:500 14px var(--f);outline:none}
       & .mn button:hover,& .mn button:focus{background:#27272a}
@@ -125,9 +125,9 @@ section('navigation', 'Navigation & Menus', 'Navigation', [
       & .bgp h4{font:800 34px var(--f);margin:30px 0 4px;letter-spacing:-.02em} & .bgp p{margin:0;color:rgba(255,255,255,.6);font:14px var(--f)}
       & .fn{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.08);
         backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-      & .fn button{position:relative;z-index:1;border:0;background:none;color:rgba(255,255,255,.75);font:600 14px var(--f);padding:9px 16px;border-radius:999px;transition:color .3s}
+      & .fn button{position:relative;z-index:1;border:0;background:none;color:rgba(255,255,255,.75);font:600 14px var(--f);padding:9px 16px;border-radius:999px;transition:color .15s}
       & .fn button.on{color:#0f172a}
-      & .ind{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:#fff;transition:transform .45s cubic-bezier(.34,1.3,.64,1),width .45s cubic-bezier(.34,1.3,.64,1)}`,
+      & .ind{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:#fff;transition:transform .3s cubic-bezier(.65,0,.35,1),width .3s cubic-bezier(.65,0,.35,1)}`,
   js(b, a) {
     const ind = a.$('.ind'), bs = a.$$('.fn button');
     const go = x => { bs.forEach(y => y.classList.toggle('on', y === x)); ind.style.width = x.offsetWidth + 'px'; ind.style.transform = `translateX(${x.offsetLeft}px)`; };
@@ -140,7 +140,7 @@ section('navigation', 'Navigation & Menus', 'Navigation', [
       slides up out of view (translateY(-100%)) when scrolling down, and slides back in as soon as you scroll up. Compare the current scrollTop with the last one.`,
   h: `<nav class="sa"><b>Logo</b><span>Menu</span></nav><div class="sc"><div class="hero"></div>${PH(12)}</div><div class="hint">scroll down, then up</div>`,
   c: `& .sa{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:22px 22px;color:#fff;font:600 15px var(--f);
-        transition:transform .35s cubic-bezier(.2,.8,.2,1),padding .3s,background .3s,border-color .3s;border-bottom:1px solid transparent}
+        transition:transform .3s cubic-bezier(.65,0,.35,1),padding .25s,background .25s,border-color .25s;border-bottom:1px solid transparent}
       & .sa.solid{padding:12px 22px;background:rgba(15,15,18,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:#27272a}
       & .sa.hide{transform:translateY(-100%)}
       & .hero{height:170px;background:linear-gradient(160deg,#0f766e,#1e1b4b)}`,
@@ -157,9 +157,9 @@ section('navigation', 'Navigation & Menus', 'Navigation', [
   c: `&{background:#0c0c0f}
       & .center>div{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 16px}
       & ol{display:flex;align-items:center;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:8px 10px;border-radius:12px;background:#141418;border:1px solid #27272a}
-      & li{display:flex;align-items:center;gap:2px;animation:bcin .3s ease both}
+      & li{display:flex;align-items:center;gap:2px;animation:bcin .25s cubic-bezier(.22,1,.36,1) both}
       & li+li::before{content:"›";color:#52525b;margin:0 4px}
-      & ol button{border:0;background:none;color:#a1a1aa;font:500 14px var(--f);padding:6px 8px;border-radius:8px;transition:background .2s,color .2s}
+      & ol button{border:0;background:none;color:#a1a1aa;font:500 14px var(--f);padding:6px 8px;border-radius:8px;transition:background .15s,color .15s}
       & ol button:hover{background:#27272a;color:#fff}
       & li[aria-current] span{color:#fafafa;font:600 14px var(--f);padding:6px 8px}
       & .rs{border:1px solid #27272a;background:none;color:#a1a1aa;font:500 13px var(--f);padding:8px 14px;border-radius:999px}
@@ -185,12 +185,12 @@ section('navigation', 'Navigation & Menus', 'Navigation', [
   h: `<div class="center"><button class="open">Search commands… <kbd>Ctrl K</kbd></button></div><div class="toast"></div>
       <div class="cp-ov"><div class="cp" role="dialog" aria-label="Command palette"><input placeholder="Type a command or search…" aria-label="Search commands"><ul></ul><div class="ft">↑↓ navigate · ↵ select · esc close</div></div></div>`,
   c: `&{background:#0c0c0f}
-      & .open{display:flex;gap:30px;align-items:center;padding:12px 14px 12px 18px;border-radius:12px;border:1px solid #27272a;background:#141418;color:#71717a;font:500 14px var(--f);transition:border-color .2s}
+      & .open{display:flex;gap:30px;align-items:center;padding:12px 14px 12px 18px;border-radius:12px;border:1px solid #27272a;background:#141418;color:#71717a;font:500 14px var(--f);transition:border-color .15s}
       & .open:hover{border-color:#3f3f46}
       & kbd{font:600 11px var(--f);padding:3px 6px;border-radius:6px;background:#27272a;color:#d4d4d8}
-      & .cp-ov{position:absolute;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .18s;z-index:5}
+      & .cp-ov{position:absolute;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:5}
       &.on .cp-ov{opacity:1;pointer-events:auto}
-      & .cp{position:absolute;left:50%;top:20px;width:min(420px,90%);transform:translateX(-50%) scale(.96);transition:transform .2s cubic-bezier(.2,.8,.2,1);border-radius:14px;background:#18181b;border:1px solid #2e2e33;box-shadow:0 30px 60px rgba(0,0,0,.6);overflow:hidden}
+      & .cp{position:absolute;left:50%;top:20px;width:min(420px,90%);transform:translateX(-50%) scale(.96);transition:transform .3s cubic-bezier(.22,1,.36,1);border-radius:14px;background:#18181b;border:1px solid #2e2e33;box-shadow:0 30px 60px rgba(0,0,0,.6);overflow:hidden}
       &.on .cp{transform:translateX(-50%)}
       & input{width:100%;padding:14px 16px;border:0;border-bottom:1px solid #27272a;background:none;color:#fafafa;font:500 15px var(--f);outline:none}
       & ul{list-style:none;margin:0;padding:6px;height:170px;overflow:auto}
@@ -198,8 +198,8 @@ section('navigation', 'Navigation & Menus', 'Navigation', [
       & li.sel{background:#27272a;color:#fff} & li small{margin-left:auto;color:#71717a;font-size:12px}
       & .empty{color:#71717a;padding:14px 10px;font:14px var(--f)}
       & .ft{padding:8px 12px;border-top:1px solid #27272a;color:#71717a;font:12px var(--f)}
-      & .toast{position:absolute;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;padding:8px 14px;border-radius:999px;background:#fafafa;color:#0a0a0a;font:600 13px var(--f);transition:.3s}
-      & .toast.show{opacity:1;transform:translate(-50%,0)}`,
+      & .toast{position:absolute;left:50%;bottom:20px;transform:translate(-50%,16px);opacity:0;padding:8px 14px;border-radius:999px;background:#fafafa;color:#0a0a0a;font:600 13px var(--f);transition:.2s cubic-bezier(.3,0,.8,.15)}
+      & .toast.show{opacity:1;transform:translate(-50%,0);transition:.4s cubic-bezier(.34,1.56,.64,1)}`,
   js(b, a) {
     const CMDS = [['📄', 'New file', 'Ctrl N'], ['📁', 'Open project', 'Ctrl O'], ['🔍', 'Search in files', 'Ctrl ⇧ F'], ['🎨', 'Change theme', ''], ['⚙️', 'Open settings', 'Ctrl ,'], ['🚀', 'Deploy site', ''], ['👤', 'Switch account', ''], ['🌙', 'Toggle dark mode', 'Ctrl D']];
     const inp = a.$('input'), ul = a.$('ul'), toast = a.$('.toast'); let list = CMDS, sel = 0;

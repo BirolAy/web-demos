@@ -6,7 +6,7 @@ section('cursor', 'Cursor & Mouse Effects', 'Cursor', [
   h: `<div class="cur"></div><div class="center"><div class="chips"><button>Hover</button><button>these</button><button>buttons</button></div></div>`,
   c: `&{background:#0a0a0a} &,& *{cursor:none!important}
       & .cur{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fde047;pointer-events:none;z-index:20;opacity:0;
-        transition:width .2s,height .2s,margin .2s,background .2s,opacity .2s}
+        transition:width .15s,height .15s,margin .15s,background .15s,opacity .15s}
       & .cur.big{width:48px;height:48px;margin:-24px 0 0 -24px;background:rgba(253,224,71,.2);border:1px solid #fde047}
       & .chips{display:flex;gap:12px}
       & .chips button{padding:12px 20px;border-radius:999px;border:1px solid #3f3f46;background:#18181b;color:#e4e4e7;font:500 15px var(--f)}`,
@@ -27,7 +27,7 @@ section('cursor', 'Cursor & Mouse Effects', 'Cursor', [
   h: `<div class="center"><span class="t">Move around</span></div><div class="ring"></div><div class="dot"></div>`,
   c: `&{cursor:none;background:radial-gradient(circle at 50% 120%,#1e293b,#020617)}
       & .t{font:700 30px var(--f);color:#334155;letter-spacing:-.02em}
-      & .dot,& .ring{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .2s}
+      & .dot,& .ring{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .15s}
       & .dot{width:8px;height:8px;margin:-4px;background:#fff}
       & .ring{width:40px;height:40px;margin:-20px;border:1.5px solid rgba(255,255,255,.75)}`,
   js(b, a) {
@@ -73,7 +73,7 @@ section('cursor', 'Cursor & Mouse Effects', 'Cursor', [
     const m = a.mouse(); let x = b.clientWidth / 2, y = b.clientHeight / 2;
     a.raf(t => {
       const tx = m.in ? m.x : b.clientWidth / 2 + Math.cos(t * .8) * 120, ty = m.in ? m.y : b.clientHeight / 2 + Math.sin(t * 1.3) * 60;
-      x = lerp(x, tx, .12); y = lerp(y, ty, .12);
+      x = lerp(x, tx, .15); y = lerp(y, ty, .15);
       b.style.setProperty('--x', x + 'px'); b.style.setProperty('--y', y + 'px');
     });
   },
@@ -86,7 +86,7 @@ section('cursor', 'Cursor & Mouse Effects', 'Cursor', [
   c: `&{background:#0a0a0a} &,& *{cursor:none!important}
       & .ring{position:absolute;left:0;top:0;border:1.5px solid #fff;pointer-events:none;z-index:5;mix-blend-mode:difference}
       & .navs{display:flex;gap:6px}
-      & .mag{padding:12px 18px;border:0;background:none;color:#e4e4e7;font:500 16px var(--f);border-radius:10px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}`,
+      & .mag{padding:12px 18px;border:0;background:none;color:#e4e4e7;font:500 16px var(--f);border-radius:10px;transition:transform .25s cubic-bezier(.22,1,.36,1)}`,
   js(b, a) {
     const ring = a.$('.ring'), m = a.mouse(); let hov = null; const s = { x: 0, y: 0, w: 28, h: 28, r: 14 };
     a.$$('.mag').forEach(el => {
@@ -127,7 +127,7 @@ section('cursor', 'Cursor & Mouse Effects', 'Cursor', [
   c: `&{cursor:none}
       & .split{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#f5f5f4 50%,#0a0a0a 50%)}
       & span{font:900 54px var(--f);letter-spacing:-.03em;color:#fff;mix-blend-mode:difference}
-      & .blob{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:opacity .2s}`,
+      & .blob{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:opacity .15s}`,
   js(b, a) {
     const bl = a.$('.blob'), m = a.mouse(); let x = 0, y = 0, s = 1;
     a.raf(() => {
@@ -144,7 +144,7 @@ section('cursor', 'Cursor & Mouse Effects', 'Cursor', [
       <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
       <div class="center"><img src="${IMG('distort', 700, 450)}" alt="" draggable="false"></div><div class="hint">move fast over the image</div>`,
   c: `&{background:#0c0c0f}
-      & img{width:72%;height:82%;object-fit:cover;border-radius:16px;filter:url(#dist38);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+      & img{width:72%;height:82%;object-fit:cover;border-radius:16px;filter:url(#dist38);transition:transform .4s cubic-bezier(.22,1,.36,1)}
       & img:hover{transform:scale(1.03)}`,
   js(b, a) {
     const img = a.$('img'), dm = a.$('feDisplacementMap'), tb = a.$('feTurbulence');
@@ -169,7 +169,7 @@ section('cursor', 'Cursor & Mouse Effects', 'Cursor', [
       & li:hover{color:#fff;padding-left:10px}
       & em{font:400 13px var(--f);color:#52525b;font-style:normal}
       & .pv{position:absolute;left:0;top:0;width:180px;height:120px;margin:-60px 0 0 -90px;pointer-events:none;z-index:5}
-      & .pvi{position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:#27272a;transform:scale(.4);opacity:0;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .25s;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+      & .pvi{position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:#27272a;transform:scale(.4);opacity:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s;box-shadow:0 20px 40px rgba(0,0,0,.5)}
       & .pv.on .pvi{transform:scale(1);opacity:1}
       & .pvi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
       & .pvi img.on{opacity:1}`,
@@ -180,7 +180,7 @@ section('cursor', 'Cursor & Mouse Effects', 'Cursor', [
       a.on(li, 'pointerleave', () => pv.classList.remove('on'));
     });
     a.raf(() => {
-      const nx = lerp(x, m.x, .12); rot = lerp(rot, clamp((nx - x) * .8, -12, 12), .2); x = nx; y = lerp(y, m.y, .12);
+      const nx = lerp(x, m.x, .15); rot = lerp(rot, clamp((nx - x) * .8, -12, 12), .2); x = nx; y = lerp(y, m.y, .15);
       pv.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg)`;
     });
   },
@@ -192,10 +192,10 @@ section('cursor', 'Cursor & Mouse Effects', 'Cursor', [
   h: `<div class="track">${[1, 2, 3, 4, 5, 6, 7].map(i => `<div class="card" style="background-image:url(${IMG('drag' + i, 340, 440)})"></div>`).join('')}</div><div class="dc">Drag</div>`,
   c: `&{cursor:none;background:#0c0c0e;touch-action:pan-y}
       & .track{position:absolute;top:calc(50% - 110px);left:0;display:flex;gap:16px;padding:0 30px;width:max-content;will-change:transform}
-      & .card{flex:none;width:170px;height:220px;border-radius:16px;background-size:cover;background-position:center;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+      & .card{flex:none;width:170px;height:220px;border-radius:16px;background-size:cover;background-position:center;transition:transform .3s cubic-bezier(.22,1,.36,1)}
       &.dragging .card{transform:scale(.95)}
       & .dc{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px;border-radius:50%;background:#fff;color:#000;font:700 12px var(--f);text-transform:uppercase;letter-spacing:.06em;
-        display:grid;place-items:center;pointer-events:none;transition:width .25s,height .25s,margin .25s,opacity .2s;opacity:0;z-index:5}
+        display:grid;place-items:center;pointer-events:none;transition:width .25s,height .25s,margin .25s,opacity .15s;opacity:0;z-index:5}
       &.dragging .dc{width:56px;height:56px;margin:-28px}`,
   js(b, a) {
     const tr = a.$('.track'), dc = a.$('.dc'); let x = 0, v = 0, drag = false, lx = 0;

@@ -17,7 +17,7 @@ section('text', 'Text, Typography & Image Effects', 'Text & Images', [
   c: `&{background:#0a0a0c}
       & .ot{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
       & .ln{font:900 62px/1 var(--f);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px #e4e4e7;cursor:default;
-        background:linear-gradient(#fafafa,#fafafa) left/0% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-size .6s cubic-bezier(.7,0,.2,1)}
+        background:linear-gradient(#fafafa,#fafafa) left/0% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-size .4s cubic-bezier(.65,0,.35,1)}
       & .ln:hover{background-size:100% 100%}
       & .f{-webkit-text-stroke:0;background:none;color:#a78bfa}`,
 },
@@ -46,12 +46,12 @@ section('text', 'Text, Typography & Image Effects', 'Text & Images', [
 {
   n: 'Split Text Animation',
   p: `Split a heading into individual letter spans. Each letter starts invisible at a random offset (translate ±60px, rotate ±90deg, scale .4) and animates
-      to its place (0.8s cubic-bezier(.2,.8,.2,1)) with a 35ms stagger per letter. Trigger when it scrolls into view; keep spaces as non-breaking.`,
+      to its place (0.8s cubic-bezier(.22,1,.36,1)) with a 35ms stagger per letter. Trigger when it scrolls into view; keep spaces as non-breaking.`,
   h: `<div class="center"><h4 class="st">Split every letter</h4></div>`,
   c: `&{background:#0a0a0c}
       & .st{margin:0;font:800 46px var(--f);letter-spacing:-.03em;color:#fafafa}
       & .st span{display:inline-block;opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(.4)}
-      & .go span{animation:sp84 .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 35ms)}
+      & .go span{animation:sp84 .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i) * 35ms)}
       @keyframes sp84{to{opacity:1;transform:none}}`,
   js(b, a) {
     const h = a.$('.st'), R = n => (Math.random() * 2 - 1) * n;
@@ -91,7 +91,7 @@ section('text', 'Text, Typography & Image Effects', 'Text & Images', [
 },
 {
   n: 'Typewriter Effect',
-  p: `Create a typewriter headline: "I build " followed by a word that types out letter by letter (~70ms per letter), pauses, deletes itself faster (~35ms),
+  p: `Create a typewriter headline: "I build " followed by a word that types out letter by letter (45ms per letter), pauses 1.5s, deletes itself faster (25ms per letter),
       then types the next word from a list, forever. A blinking 3px caret (steps(1) animation) sits after the text.`,
   h: `<div class="wrap"><h4>I build <span class="tw"></span><span class="caret"></span></h4></div>`,
   c: `&{background:#0a0a0c}
@@ -104,8 +104,8 @@ section('text', 'Text, Typography & Image Effects', 'Text & Images', [
     const el = a.$('.tw'), words = ['websites.', 'experiences.', 'fast demos.', 'things people love.']; let w = 0, n = 0, del = false;
     const tick = () => {
       const word = words[w]; n += del ? -1 : 1; el.textContent = word.slice(0, n);
-      let wait = del ? 35 : 70;
-      if (!del && n === word.length) { del = true; wait = 1400; }
+      let wait = del ? 25 : 45;
+      if (!del && n === word.length) { del = true; wait = 1500; }
       else if (del && n === 0) { del = false; w = (w + 1) % words.length; wait = 300; }
       a.after(wait, tick);
     };
@@ -140,12 +140,12 @@ section('text', 'Text, Typography & Image Effects', 'Text & Images', [
       & img{width:100%;height:100%;object-fit:cover;display:block}
       & .w1 img{opacity:0;transform:scale(1.3)}
       & .blk{position:absolute;inset:0;background:#a78bfa;transform:scaleX(0);transform-origin:left}
-      & .go .blk{animation:blk88 1.2s cubic-bezier(.7,0,.2,1) forwards}
-      & .go .w1 img{animation:img88 1.1s .6s cubic-bezier(.2,.8,.2,1) forwards}
+      & .go .blk{animation:blk88 .8s cubic-bezier(.65,0,.35,1) forwards}
+      & .go .w1 img{animation:img88 .8s .4s cubic-bezier(.22,1,.36,1) forwards}
       @keyframes blk88{0%{transform:scaleX(0);transform-origin:left}49%{transform:scaleX(1);transform-origin:left}50%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
       @keyframes img88{0%{opacity:1;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
       & .w2{background:#18181b}
-      & .w2 img{clip-path:inset(38% 34% 38% 34% round 12px);filter:grayscale(1);transition:clip-path .8s cubic-bezier(.7,0,.2,1),filter .8s}
+      & .w2 img{clip-path:inset(38% 34% 38% 34% round 12px);filter:grayscale(1);transition:clip-path .6s cubic-bezier(.65,0,.35,1),filter .6s}
       & .w2:hover img{clip-path:inset(0 0 0 0 round 0);filter:none}`,
   js(b, a) { a.onView(() => a.$('.ir').classList.add('go')); },
 },
@@ -158,12 +158,12 @@ section('text', 'Text, Typography & Image Effects', 'Text & Images', [
       <div class="hint">pick a palette · hover for the original</div>`,
   c: `&{background:#0c0c0f}
       & .dt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:24px;padding-bottom:16px}
-      & .du{position:relative;width:260px;height:220px;border-radius:16px;overflow:hidden;background:var(--b);transition:background .4s}
-      & .du img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;transition:filter .4s}
-      & .du::after{content:"";position:absolute;inset:0;background:var(--a);mix-blend-mode:lighten;transition:background .4s,opacity .4s}
+      & .du{position:relative;width:260px;height:220px;border-radius:16px;overflow:hidden;background:var(--b);transition:background .25s}
+      & .du img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;transition:filter .25s}
+      & .du::after{content:"";position:absolute;inset:0;background:var(--a);mix-blend-mode:lighten;transition:background .25s,opacity .25s}
       & .du:hover img{filter:none;mix-blend-mode:normal} & .du:hover::after{opacity:0}
       & .sw{display:flex;flex-direction:column;gap:10px}
-      & .sw button{width:34px;height:34px;border-radius:50%;border:2px solid #27272a;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);transition:transform .15s,border-color .15s}
+      & .sw button{width:34px;height:34px;border-radius:50%;border:2px solid #27272a;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);transition:transform .1s,border-color .15s}
       & .sw button.on{border-color:#fff;transform:scale(1.12)}`,
   js(b, a) {
     const du = a.$('.du'), bs = a.$$('.sw button');
